@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool Dependency Graph Explorer</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #12192e;
+      --panel-2: #18223d;
+      --border: #263354;
+      --text: #e6ecff;
+      --muted: #93a4cc;
+      --accent: #60a5fa;
+      --producer: #34d399;
+      --consumer: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      grid-template-rows: 54px 1fr;
+      height: 100vh;
+      width: 100vw;
+    }
+    header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .stats {
+      display: flex;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .stats strong { color: var(--text); }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button, select, input[type="text"] {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      outline: none;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    input[type="text"]:focus, select:focus { border-color: var(--accent); }
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .section {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section h3 {
+      margin: 0 0 8px 0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .control-grid {
+      display: grid;
+      gap: 8px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .inspector {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+    }
+    .legend {
+      max-height: 155px;
+      overflow-y: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .legend-item.active { border-color: var(--accent); background: #1f2e54; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .edge-list {
+      list-style: none;
+      margin: 6px 0 12px 0;
+      padding: 0;
+      display: grid;
+      gap: 5px;
+    }
+    .edge-item {
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      word-break: break-word;
+    }
+    .edge-item:hover { border-color: var(--accent); }
+    .pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      margin-top: 3px;
+    }
+    .pill-in { background: rgba(52, 211, 153, 0.16); color: var(--producer); }
+    .pill-out { background: rgba(251, 191, 36, 0.16); color: var(--consumer); }
+    .canvas-wrap {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #111933 0%, #090e1c 100%);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    canvas.dragging { cursor: grabbing; }
+    .overlay-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(18, 25, 46, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--muted);
+      font-size: 11px;
+      pointer-events: none;
+    }
+    .file-banner {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(18, 25, 46, 0.96);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 10;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <span>Tool Dependency Graph</span>
+        <span class="stats" id="stats">Loading dependency_graph.json...</span>
+      </div>
+      <div class="toolbar">
+        <button id="btnFit">Fit Graph</button>
+        <button id="btnClear">Clear Selection</button>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="file" id="fileInput" accept=".json" style="display:none" />
+          <span style="padding:6px 10px;background:var(--panel-2);border:1px solid var(--border);border-radius:6px;font-size:12px;">Load JSON</span>
+        </label>
+      </div>
+    </header>
+
+    <aside>
+      <div class="section">
+        <h3>Filter &amp; Search</h3>
+        <div class="control-grid">
+          <input type="text" id="searchInput" placeholder="Search tool slug (e.g. MERGE_A_PULL_REQUEST)" />
+          <select id="serviceFilter"><option value="">All services</option></select>
+          <input type="text" id="labelFilter" placeholder="Filter by edge label (e.g. issue_number)" />
+          <label class="checkbox-row">
+            <input type="checkbox" id="toggleContextEdges" />
+            <span>Show high-fan-in root edges (owner, repo, org)</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="toggleNeighborhoodOnly" />
+            <span>Isolate selected tool neighborhood</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Services Legend</h3>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="inspector" id="inspector">
+        <p style="color:var(--muted);margin-top:0;">
+          Click any node or search for a tool slug to inspect its precursor producers (<span style="color:var(--producer)">incoming</span>) and downstream consumers (<span style="color:var(--consumer)">outgoing</span>) with parameter labels.
+        </p>
+      </div>
+    </aside>
+
+    <main class="canvas-wrap">
+      <div class="file-banner" id="fileBanner">
+        <span>Could not auto-fetch <code>./dependency_graph.json</code> (likely opened via <code>file://</code>). Select <code>dependency_graph.json</code>:</span>
+        <button id="bannerLoadBtn">Choose File</button>
+      </div>
+      <canvas id="canvas"></canvas>
+      <div class="overlay-hint">
+        Scroll: zoom &nbsp;|&nbsp; Drag: pan &nbsp;|&nbsp; Click node: inspect &amp; show edge labels
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const PALETTE = [
+      "#60a5fa", "#34d399", "#f472b6", "#fbbf24", "#a78bfa",
+      "#fb7185", "#2dd4bf", "#f97316", "#818cf8", "#4ade80",
+      "#38bdf8", "#e879f9", "#facc15", "#94a3b8"
+    ];
+
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const statsEl = document.getElementById("stats");
+    const searchInput = document.getElementById("searchInput");
+    const serviceFilter = document.getElementById("serviceFilter");
+    const labelFilter = document.getElementById("labelFilter");
+    const toggleContextEdges = document.getElementById("toggleContextEdges");
+    const toggleNeighborhoodOnly = document.getElementById("toggleNeighborhoodOnly");
+    const legendEl = document.getElementById("legend");
+    const inspectorEl = document.getElementById("inspector");
+    const fileInput = document.getElementById("fileInput");
+    const fileBanner = document.getElementById("fileBanner");
+    const bannerLoadBtn = document.getElementById("bannerLoadBtn");
+
+    let graph = { nodes: [], edges: [] };
+    let nodeById = new Map();
+    let incomingById = new Map();
+    let outgoingById = new Map();
+    let serviceColors = new Map();
+    let highFanInLabels = new Set();
+
+    let selectedId = null;
+    let hoveredId = null;
+    let cam = { x: 0, y: 0, zoom: 0.45 };
+    let dragging = false;
+    let dragStart = { x: 0, y: 0 };
+    let didMove = false;
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(rect.width * dpr);
+      canvas.height = Math.floor(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+    window.addEventListener("resize", resize);
+
+    function loadGraphData(data) {
+      const rawNodes = Array.isArray(data.nodes) ? data.nodes : [];
+      const rawEdges = Array.isArray(data.edges) ? data.edges : [];
+
+      nodeById = new Map();
+      incomingById = new Map();
+      outgoingById = new Map();
+
+      // Count services and assign distinct colors
+      const svcCounts = new Map();
+      for (const n of rawNodes) {
+        const svc = n.service || "general";
+        svcCounts.set(svc, (svcCounts.get(svc) || 0) + 1);
+      }
+      const sortedSvcs = [...svcCounts.entries()].sort((a, b) => b[1] - a[1]);
+      serviceColors = new Map();
+      sortedSvcs.forEach(([svc], idx) => {
+        serviceColors.set(svc, PALETTE[idx % PALETTE.length]);
+      });
+
+      // Compute high-fan-in labels dynamically (e.g. > 8% of edges)
+      const labelCounts = new Map();
+      for (const e of rawEdges) {
+        labelCounts.set(e.label, (labelCounts.get(e.label) || 0) + 1);
+      }
+      const fanThreshold = Math.max(80, Math.floor(rawEdges.length * 0.08));
+      highFanInLabels = new Set(
+        [...labelCounts.entries()].filter(([, c]) => c >= fanThreshold).map(([k]) => k)
+      );
+
+      // Cluster nodes by service in a clean multi-ring / cluster layout
+      const groups = new Map();
+      for (const n of rawNodes) {
+        const svc = n.service || "general";
+        if (!groups.has(svc)) groups.set(svc, []);
+        groups.get(svc).push({ id: n.id, service: svc, x: 0, y: 0, deg: 0 });
+      }
+
+      const groupList = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
+      const totalClusters = groupList.length;
+      const worldRadius = Math.max(700, Math.sqrt(rawNodes.length) * 58);
+
+      groupList.forEach(([svc, members], gIdx) => {
+        const clusterAngle = (gIdx / Math.max(1, totalClusters)) * Math.PI * 2;
+        const ringFactor = gIdx < 10 ? 0.55 : gIdx < 30 ? 0.85 : 1.08;
+        const cx = Math.cos(clusterAngle) * worldRadius * ringFactor;
+        const cy = Math.sin(clusterAngle) * worldRadius * ringFactor;
+        const localRadius = Math.max(40, Math.sqrt(members.length) * 32);
+
+        members.forEach((node, mIdx) => {
+          const angle = mIdx * 2.399963229728653; // golden angle spiral
+          const r = localRadius * Math.sqrt((mIdx + 0.5) / members.length);
+          node.x = cx + Math.cos(angle) * r;
+          node.y = cy + Math.sin(angle) * r;
+          nodeById.set(node.id, node);
+          incomingById.set(node.id, []);
+          outgoingById.set(node.id, []);
+        });
+      });
+
+      const validEdges = [];
+      for (const e of rawEdges) {
+        if (!nodeById.has(e.from) || !nodeById.has(e.to)) continue;
+        validEdges.push(e);
+        outgoingById.get(e.from).push(e);
+        incomingById.get(e.to).push(e);
+        nodeById.get(e.from).deg++;
+        nodeById.get(e.to).deg++;
+      }
+
+      graph = { nodes: [...nodeById.values()], edges: validEdges };
+      selectedId = null;
+      populateControls(sortedSvcs);
+      fitGraph();
+      renderInspector();
+    }
+
+    function populateControls(sortedSvcs) {
+      statsEl.innerHTML =
+        `<strong>${graph.nodes.length}</strong> nodes &middot; <strong>${graph.edges.length}</strong> edges &middot; <strong>${sortedSvcs.length}</strong> services`;
+
+      serviceFilter.innerHTML = '<option value="">All services</option>';
+      for (const [svc, count] of sortedSvcs) {
+        const opt = document.createElement("option");
+        opt.value = svc;
+        opt.textContent = `${svc} (${count})`;
+        serviceFilter.appendChild(opt);
+      }
+
+      legendEl.innerHTML = "";
+      for (const [svc, count] of sortedSvcs.slice(0, 24)) {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.dataset.svc = svc;
+        item.innerHTML = `<span class="dot" style="background:${serviceColors.get(svc)}"></span><span>${svc} (${count})</span>`;
+        item.addEventListener("click", () => {
+          serviceFilter.value = serviceFilter.value === svc ? "" : svc;
+          updateLegendActive();
+          draw();
+        });
+        legendEl.appendChild(item);
+      }
+    }
+
+    function updateLegendActive() {
+      const current = serviceFilter.value;
+      for (const el of legendEl.querySelectorAll(".legend-item")) {
+        el.classList.toggle("active", current && el.dataset.svc === current);
+      }
+    }
+
+    function fitGraph() {
+      if (!graph.nodes.length) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const n of graph.nodes) {
+        if (n.x < minX) minX = n.x;
+        if (n.x > maxX) maxX = n.x;
+        if (n.y < minY) minY = n.y;
+        if (n.y > maxY) maxY = n.y;
+      }
+      const w = Math.max(1, maxX - minX);
+      const h = Math.max(1, maxY - minY);
+      cam.zoom = Math.min((rect.width * 0.86) / w, (rect.height * 0.86) / h, 1.5);
+      cam.x = rect.width / 2 - ((minX + maxX) / 2) * cam.zoom;
+      cam.y = rect.height / 2 - ((minY + maxY) / 2) * cam.zoom;
+      draw();
+    }
+
+    function worldToScreen(wx, wy) {
+      return { x: wx * cam.zoom + cam.x, y: wy * cam.zoom + cam.y };
+    }
+
+    function screenToWorld(sx, sy) {
+      return { x: (sx - cam.x) / cam.zoom, y: (sy - cam.y) / cam.zoom };
+    }
+
+    function getVisibleEdgePredicate() {
+      const showContext = toggleContextEdges.checked;
+      const lbl = labelFilter.value.trim().toLowerCase();
+      return (e) => {
+        if (lbl && !e.label.toLowerCase().includes(lbl)) return false;
+        if (!showContext && !selectedId && highFanInLabels.has(e.label)) return false;
+        return true;
+      };
+    }
+
+    function draw() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (!graph.nodes.length) return;
+
+      const query = searchInput.value.trim().toLowerCase();
+      const svcFilterVal = serviceFilter.value;
+      const isolate = toggleNeighborhoodOnly.checked && Boolean(selectedId);
+      const edgePred = getVisibleEdgePredicate();
+
+      const neighborhood = new Set();
+      if (selectedId) {
+        neighborhood.add(selectedId);
+        for (const e of incomingById.get(selectedId) || []) {
+          if (edgePred(e)) neighborhood.add(e.from);
+        }
+        for (const e of outgoingById.get(selectedId) || []) {
+          if (edgePred(e)) neighborhood.add(e.to);
+        }
+      }
+
+      // 1. Draw background edges (non-selected)
+      ctx.lineWidth = 0.8;
+      for (const e of graph.edges) {
+        if (!edgePred(e)) continue;
+        const isIncident = selectedId && (e.from === selectedId || e.to === selectedId);
+        if (isIncident) continue;
+        if (isolate) continue;
+
+        const fromN = nodeById.get(e.from);
+        const toN = nodeById.get(e.to);
+        if (svcFilterVal && fromN.service !== svcFilterVal && toN.service !== svcFilterVal) continue;
+
+        const p1 = worldToScreen(fromN.x, fromN.y);
+        const p2 = worldToScreen(toN.x, toN.y);
+        ctx.strokeStyle = selectedId ? "rgba(100, 116, 139, 0.06)" : "rgba(120, 148, 210, 0.14)";
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      }
+
+      // 2. Draw highlighted incident edges for selected node with arrowheads + parameter labels
+      if (selectedId) {
+        const incident = [
+          ...(incomingById.get(selectedId) || []).map((e) => ({ e, dir: "in" })),
+          ...(outgoingById.get(selectedId) || []).map((e) => ({ e, dir: "out" })),
+        ];
+        for (const { e, dir } of incident) {
+          if (!edgePred(e)) continue;
+          const fromN = nodeById.get(e.from);
+          const toN = nodeById.get(e.to);
+          const p1 = worldToScreen(fromN.x, fromN.y);
+          const p2 = worldToScreen(toN.x, toN.y);
+
+          const color = dir === "in" ? "#34d399" : "#fbbf24";
+          ctx.strokeStyle = color;
+          ctx.fillStyle = color;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+
+          // Arrowhead
+          const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+          const tipX = p2.x - Math.cos(ang) * 9;
+          const tipY = p2.y - Math.sin(ang) * 9;
+          ctx.beginPath();
+          ctx.moveTo(tipX, tipY);
+          ctx.lineTo(tipX - 8 * Math.cos(ang - 0.35), tipY - 8 * Math.sin(ang - 0.35));
+          ctx.lineTo(tipX - 8 * Math.cos(ang + 0.35), tipY - 8 * Math.sin(ang + 0.35));
+          ctx.closePath();
+          ctx.fill();
+
+          // Edge label at midpoint
+          if (incident.length <= 45) {
+            const mx = (p1.x + p2.x) / 2;
+            const my = (p1.y + p2.y) / 2;
+            ctx.font = "11px ui-monospace, Menlo, monospace";
+            ctx.fillStyle = "rgba(11, 16, 32, 0.85)";
+            const tw = ctx.measureText(e.label).width;
+            ctx.fillRect(mx - tw / 2 - 3, my - 8, tw + 6, 15);
+            ctx.fillStyle = color;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(e.label, mx, my);
+          }
+        }
+      }
+
+      // 3. Draw nodes
+      for (const n of graph.nodes) {
+        if (isolate && !neighborhood.has(n.id)) continue;
+        const p = worldToScreen(n.x, n.y);
+        if (p.x < -30 || p.y < -30 || p.x > rect.width + 30 || p.y > rect.height + 30) continue;
+
+        const matchesSearch = query && n.id.toLowerCase().includes(query);
+        const matchesService = !svcFilterVal || n.service === svcFilterVal;
+        const inNeighborhood = !selectedId || neighborhood.has(n.id);
+
+        const baseRadius = Math.max(3, Math.min(9, 2.8 + Math.log1p(n.deg) * 1.1));
+        const r = n.id === selectedId ? 10 : matchesSearch ? 8 : baseRadius;
+
+        ctx.globalAlpha = (!matchesService || (selectedId && !inNeighborhood)) ? 0.15 : 1.0;
+        ctx.fillStyle = serviceColors.get(n.service) || "#60a5fa";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (n.id === selectedId || n.id === hoveredId || matchesSearch) {
+          ctx.strokeStyle = n.id === selectedId ? "#ffffff" : "#60a5fa";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Labels for selected, hovered, search hits (first 20), or zoomed-in neighborhood
+        if (
+          n.id === selectedId ||
+          n.id === hoveredId ||
+          (selectedId && inNeighborhood && cam.zoom > 0.35) ||
+          cam.zoom > 1.1
+        ) {
+          ctx.globalAlpha = 1;
+          ctx.font = n.id === selectedId ? "bold 12px ui-monospace, monospace" : "10px ui-monospace, monospace";
+          ctx.fillStyle = "#e6ecff";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(n.id, p.x + r + 5, p.y);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function renderInspector() {
+      if (!selectedId || !nodeById.has(selectedId)) {
+        const query = searchInput.value.trim().toLowerCase();
+        if (query) {
+          const matches = graph.nodes.filter((n) => n.id.toLowerCase().includes(query)).slice(0, 30);
+          inspectorEl.innerHTML = `
+            <h3 style="margin:0 0 8px;color:var(--muted);font-size:11px;text-transform:uppercase;">Search Matches (${matches.length})</h3>
+            <ul class="edge-list">
+              ${matches.map((n) => `<li class="edge-item mono" data-jump="${n.id}">${n.id} <div style="color:var(--muted);font-size:11px;">${n.service}</div></li>`).join("")}
+            </ul>`;
+          bindJumpHandlers();
+          return;
+        }
+        inspectorEl.innerHTML = `<p style="color:var(--muted);margin-top:0;">Click any node or search for a tool slug to inspect its precursor producers (<span style="color:var(--producer)">incoming</span>) and downstream consumers (<span style="color:var(--consumer)">outgoing</span>) with parameter labels.</p>`;
+        return;
+      }
+
+      const node = nodeById.get(selectedId);
+      const inc = incomingById.get(selectedId) || [];
+      const out = outgoingById.get(selectedId) || [];
+
+      inspectorEl.innerHTML = `
+        <div style="margin-bottom:12px;">
+          <div class="mono" style="font-weight:700;word-break:break-word;font-size:13px;">${node.id}</div>
+          <div style="color:var(--muted);margin-top:4px;">Service: <strong style="color:${serviceColors.get(node.service)}">${node.service}</strong></div>
+        </div>
+        <h3 style="margin:8px 0 4px;font-size:11px;color:var(--producer);text-transform:uppercase;">Producers &rarr; This Tool (${inc.length})</h3>
+        <ul class="edge-list">
+          ${inc.length ? inc.map((e) => `<li class="edge-item" data-jump="${e.from}"><div class="mono">${e.from}</div><span class="pill pill-in">${e.label}</span></li>`).join("") : '<li style="color:var(--muted)">None (root / user-supplied inputs)</li>'}
+        </ul>
+        <h3 style="margin:12px 0 4px;font-size:11px;color:var(--consumer);text-transform:uppercase;">This Tool &rarr; Consumers (${out.length})</h3>
+        <ul class="edge-list">
+          ${out.length ? out.slice(0, 80).map((e) => `<li class="edge-item" data-jump="${e.to}"><div class="mono">${e.to}</div><span class="pill pill-out">${e.label}</span></li>`).join("") : '<li style="color:var(--muted)">None</li>'}
+          ${out.length > 80 ? `<li style="color:var(--muted)">...and ${out.length - 80} more</li>` : ""}
+        </ul>`;
+      bindJumpHandlers();
+    }
+
+    function bindJumpHandlers() {
+      for (const el of inspectorEl.querySelectorAll("[data-jump]")) {
+        el.addEventListener("click", () => selectNode(el.dataset.jump, true));
+      }
+    }
+
+    function selectNode(id, centerOnNode = false) {
+      selectedId = id;
+      const n = nodeById.get(id);
+      if (n && centerOnNode) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        cam.zoom = Math.max(cam.zoom, 0.9);
+        cam.x = rect.width / 2 - n.x * cam.zoom;
+        cam.y = rect.height / 2 - n.y * cam.zoom;
+      }
+      renderInspector();
+      draw();
+    }
+
+    function findNodeAt(sx, sy) {
+      const w = screenToWorld(sx, sy);
+      const hitDist = 12 / cam.zoom;
+      let best = null;
+      let bestDist = hitDist * hitDist;
+      for (const n of graph.nodes) {
+        const dx = n.x - w.x;
+        const dy = n.y - w.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < bestDist) {
+          bestDist = d2;
+          best = n;
+        }
+      }
+      return best;
+    }
+
+    canvas.addEventListener("mousedown", (e) => {
+      dragging = true;
+      didMove = false;
+      dragStart = { x: e.clientX, y: e.clientY };
+      canvas.classList.add("dragging");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left;
+      const sy = e.clientY - rect.top;
+      if (dragging) {
+        const dx = e.clientX - dragStart.x;
+        const dy = e.clientY - dragStart.y;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) didMove = true;
+        cam.x += dx;
+        cam.y += dy;
+        dragStart = { x: e.clientX, y: e.clientY };
+        draw();
+      } else if (sx >= 0 && sy >= 0 && sx <= rect.width && sy <= rect.height) {
+        const hit = findNodeAt(sx, sy);
+        const nextHover = hit ? hit.id : null;
+        if (nextHover !== hoveredId) {
+          hoveredId = nextHover;
+          canvas.style.cursor = hit ? "pointer" : "grab";
+          draw();
+        }
+      }
+    });
+
+    window.addEventListener("mouseup", (e) => {
+      if (!dragging) return;
+      dragging = false;
+      canvas.classList.remove("dragging");
+      if (!didMove) {
+        const rect = canvas.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
+        if (sx >= 0 && sy >= 0 && sx <= rect.width && sy <= rect.height) {
+          const hit = findNodeAt(sx, sy);
+          if (hit) {
+            selectNode(hit.id, false);
+          } else {
+            selectedId = null;
+            renderInspector();
+            draw();
+          }
+        }
+      }
+    });
+
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left;
+      const sy = e.clientY - rect.top;
+      const before = screenToWorld(sx, sy);
+      const factor = e.deltaY < 0 ? 1.14 : 0.88;
+      cam.zoom = Math.max(0.08, Math.min(6, cam.zoom * factor));
+      cam.x = sx - before.x * cam.zoom;
+      cam.y = sy - before.y * cam.zoom;
+      draw();
+    }, { passive: false });
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const exact = graph.nodes.find((n) => n.id.toLowerCase() === q);
+      if (exact) {
+        selectNode(exact.id, true);
+      } else {
+        if (!q) selectedId = null;
+        renderInspector();
+        draw();
+      }
+    });
+
+    serviceFilter.addEventListener("change", () => { updateLegendActive(); draw(); });
+    labelFilter.addEventListener("input", draw);
+    toggleContextEdges.addEventListener("change", draw);
+    toggleNeighborhoodOnly.addEventListener("change", draw);
+    document.getElementById("btnFit").addEventListener("click", fitGraph);
+    document.getElementById("btnClear").addEventListener("click", () => {
+      selectedId = null;
+      searchInput.value = "";
+      serviceFilter.value = "";
+      labelFilter.value = "";
+      toggleNeighborhoodOnly.checked = false;
+      updateLegendActive();
+      renderInspector();
+      draw();
+    });
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          loadGraphData(JSON.parse(String(reader.result)));
+          fileBanner.style.display = "none";
+        } catch (err) {
+          alert("Invalid JSON file: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+    bannerLoadBtn.addEventListener("click", () => fileInput.click());
+
+    resize();
+    fetch("./dependency_graph.json")
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => loadGraphData(data))
+      .catch(() => {
+        statsEl.textContent = "Select dependency_graph.json to view";
+        fileBanner.style.display = "flex";
+      });
+  </script>
+</body>
+</html>
