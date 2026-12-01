@@ -55,6 +55,12 @@ const NON_LOOKUP_PARAM_NAMES = new Set([
   "confirm",
   "encoding",
   "filter",
+  "value",
+  "values",
+  "payload",
+  "secret",
+  "password",
+  "sarif",
 ]);
 
 const IDENTIFIER_SUFFIXES = new Set([
@@ -232,21 +238,36 @@ function inferService(slug: string, tags: string[], tool: RawTool): string {
 function inferActionKind(slug: string, name: string, lowerTags: Set<string>): ActionKind {
   const tokens = tokenizeIdentifier(slug);
   const nameTokens = tokenizeIdentifier(name);
-  const headTokens = [...tokens.slice(0, 4), ...nameTokens.slice(0, 3)];
+  // Inspect leading action verbs (first 1-2 words after toolkit prefix), not noun suffixes like "user list"
+  const verbCandidates = [tokens[1], tokens[2], nameTokens[0], nameTokens[1]].filter(
+    (t): t is string => Boolean(t),
+  );
 
-  if (headTokens.some((t) => ["list", "search", "find", "discover", "query"].includes(t))) {
+  if (verbCandidates.some((t) => ["list", "search", "find", "discover", "query"].includes(t))) {
     return "list";
   }
-  if (lowerTags.has("destructivehint") || headTokens.some((t) => ["delete", "remove", "destroy", "purge", "revoke", "clear", "uninstall"].includes(t))) {
+  if (
+    lowerTags.has("destructivehint") ||
+    verbCandidates.some((t) => ["delete", "remove", "destroy", "purge", "revoke", "clear", "uninstall", "abort", "cancel"].includes(t))
+  ) {
     return "delete";
   }
-  if (lowerTags.has("createhint") || headTokens.some((t) => ["create", "add", "open", "start", "trigger", "generate", "fork", "publish", "upload", "queue", "dispatch", "request", "invite"].includes(t))) {
+  if (
+    lowerTags.has("createhint") ||
+    verbCandidates.some((t) => ["create", "add", "open", "start", "trigger", "generate", "fork", "publish", "upload", "queue", "dispatch", "request", "invite"].includes(t))
+  ) {
     return "create";
   }
-  if (lowerTags.has("readonlyhint") || headTokens.some((t) => ["get", "fetch", "read", "retrieve", "show", "view", "check", "download", "export", "inspect"].includes(t))) {
+  if (
+    lowerTags.has("readonlyhint") ||
+    verbCandidates.some((t) => ["get", "fetch", "read", "retrieve", "show", "view", "check", "download", "export", "inspect", "lookup"].includes(t))
+  ) {
     return "get";
   }
-  if (lowerTags.has("updatehint") || headTokens.some((t) => ["update", "edit", "patch", "set", "merge", "close", "reopen", "lock", "unlock", "approve", "cancel", "abort", "assign", "unassign", "enable", "disable", "sync", "rename", "replace", "transfer"].includes(t))) {
+  if (
+    lowerTags.has("updatehint") ||
+    verbCandidates.some((t) => ["update", "edit", "patch", "set", "merge", "close", "reopen", "lock", "unlock", "approve", "assign", "unassign", "enable", "disable", "sync", "rename", "replace", "transfer", "manage", "configure", "rotate", "refresh"].includes(t))
+  ) {
     return "mutate";
   }
   return "other";
@@ -276,6 +297,8 @@ function buildInputParam(
     isLookupCandidate = false;
   } else if (actionKind === "create" && isCreationVerb && (lower === "name" || lower === "slug" || lower === "label")) {
     // Creating a brand-new entity takes its name/slug from the user, not from another tool's output
+    isLookupCandidate = false;
+  } else if (/\b(base64|gzip|public\s+(?:ssh\s+)?key|private\s+key|passphrase)\b/i.test(description)) {
     isLookupCandidate = false;
   } else if (Array.isArray(schema.enum) && schema.enum.length > 0 && !IDENTIFIER_SUFFIXES.has(lastToken)) {
     isLookupCandidate = false;

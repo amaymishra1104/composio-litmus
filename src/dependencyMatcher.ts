@@ -132,7 +132,7 @@ export function matchDependencies(
       if (!param.isLookupCandidate) continue;
 
       const isContext = contextParams.has(param.name);
-      const parsedParam = decomposeParam(param);
+      const parsedParam = decomposeParam(param, consumer);
       const candidates = gatherCandidateProducers(
         parsedParam,
         eligibleProducers,
@@ -210,9 +210,17 @@ interface ParsedParam {
   entityTokens: string[];
   attrToken: string;
   isSingleToken: boolean;
+  isBareGenericAttr: boolean;
 }
 
-function decomposeParam(param: InputParam): ParsedParam {
+const SLUG_NOISE_WORDS = new Set([
+  "get", "list", "create", "update", "delete", "remove", "add", "set", "check",
+  "fetch", "search", "find", "lookup", "enable", "disable", "clear", "sync",
+  "a", "an", "the", "for", "of", "in", "on", "to", "by", "from", "with", "and",
+  "or", "all", "authenticated", "github", "rest", "graphql", "graph", "ql",
+]);
+
+function decomposeParam(param: InputParam, consumer: ToolProfile): ParsedParam {
   const lowerName = param.name.toLowerCase();
   const tokens = param.tokens;
   const last = tokens[tokens.length - 1] ?? lowerName;
@@ -225,6 +233,26 @@ function decomposeParam(param: InputParam): ParsedParam {
       entityTokens: tokens.slice(0, -1),
       attrToken: last,
       isSingleToken: false,
+      isBareGenericAttr: false,
+    };
+  }
+
+  // Bare generic attribute (e.g. `name`, `id`, `key`, `url`, `slug`):
+  // derive entity context from the consumer's slug so `DELETE_LABEL(name)` only matches `Label`, not `Branch`!
+  if (tokens.length === 1 && GENERIC_ATTR_TOKENS.has(last)) {
+    const rawEntity = normalizeTokens(consumer.slug).filter((t) => !SLUG_NOISE_WORDS.has(t));
+    // Strip broad scope nouns (repository/organization/user) only when more specific entity nouns exist
+    const scopeWords = new Set(["repository", "repo", "organization", "org", "user"]);
+    const specificEntity = rawEntity.filter((t) => !scopeWords.has(t));
+    const inferredEntity = specificEntity.length > 0 ? specificEntity : rawEntity;
+    return {
+      raw: param,
+      lowerName,
+      tokens,
+      entityTokens: inferredEntity,
+      attrToken: last,
+      isSingleToken: false,
+      isBareGenericAttr: true,
     };
   }
 
@@ -235,6 +263,7 @@ function decomposeParam(param: InputParam): ParsedParam {
     entityTokens: tokens,
     attrToken: last,
     isSingleToken: tokens.length === 1,
+    isBareGenericAttr: false,
   };
 }
 
@@ -324,6 +353,15 @@ function evaluateFieldMatch(
   parsed: ParsedParam,
   field: OutputField,
 ): { score: number; reason: string } {
+  const fieldType = field.type.toLowerCase();
+  // A boolean or object output property cannot supply a string/integer identifier
+  if (fieldType === "boolean" || fieldType === "object") {
+    return { score: 0, reason: "" };
+  }
+  if (parsed.raw.type === "integer" && fieldType === "boolean") {
+    return { score: 0, reason: "" };
+  }
+
   const fieldLower = field.field.toLowerCase();
   const entitySet = new Set(expandSynonyms(field.entityTokens));
   const fieldTokenSet = new Set(field.fieldTokens);
@@ -331,7 +369,21 @@ function evaluateFieldMatch(
   // 1. Exact property name match (e.g., issue_number -> issue_number, sha -> sha, ref -> ref)
   if (fieldLower === parsed.lowerName) {
     const entityAligned = parsed.entityTokens.some((t) => entitySet.has(t));
-    // If generic like `id` or `name` or nested field without entity alignment, penalize depth
+    // Bare generic attributes (`name`, `id`, `key`, `url`, `slug`) MUST align with the consumer's entity
+    if (parsed.isBareGenericAttr) {
+      if (parsed.entityTokens.length === 0 || !entityAligned || field.depth > 1) {
+        return { score: 0, reason: "" };
+      }
+      const coverage =
+        parsed.entityTokens.filter((t) => expandSynonyms([t]).some((s) => entitySet.has(s))).length /
+        parsed.entityTokens.length;
+      if (coverage < 0.5) return { score: 0, reason: "" };
+      return {
+        score: 4.0 + coverage * 1.5 - field.depth * 0.6,
+        reason: `bare-attr ${field.entity}.${field.field} (d${field.depth})`,
+      };
+    }
+
     if (GENERIC_ATTR_TOKENS.has(parsed.lowerName) && field.depth > 1 && !entityAligned) {
       return { score: 1.5, reason: `nested exact field ${field.entity}.${field.field}` };
     }
@@ -346,7 +398,7 @@ function evaluateFieldMatch(
   // 2. Entity-qualified attribute match (e.g., issue_number <-> Issue.number, pull_number <-> PullRequest.number)
   const attrMatches =
     fieldLower === parsed.attrToken ||
-    fieldTokenSet.has(parsed.attrToken) ||
+    (!parsed.isSingleToken && fieldTokenSet.has(parsed.attrToken)) ||
     (parsed.isSingleToken &&
       (fieldLower === "name" ||
         fieldLower === "slug" ||

@@ -3711,11 +3711,6 @@
     },
     {
       "from": "GITHUB_CREATE_A_CODESPACE_FOR_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_CREATE_USER_LIST",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_CREATE_A_CODESPACE_FOR_THE_AUTHENTICATED_USER",
       "to": "GITHUB_DELETE_CODESPACE",
       "label": "codespace_name"
     },
@@ -3731,13 +3726,13 @@
     },
     {
       "from": "GITHUB_CREATE_A_CODESPACE_FOR_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_GET_DETAILS_ABOUT_A_CODESPACE_EXPORT",
-      "label": "codespace_name"
+      "to": "GITHUB_GET_COMMIT_STATUSES",
+      "label": "ref"
     },
     {
       "from": "GITHUB_CREATE_A_CODESPACE_FOR_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_GET_GITIGNORE_TEMPLATE",
-      "label": "name"
+      "to": "GITHUB_GET_DETAILS_ABOUT_A_CODESPACE_EXPORT",
+      "label": "codespace_name"
     },
     {
       "from": "GITHUB_CREATE_A_CODESPACE_FOR_THE_AUTHENTICATED_USER",
@@ -3758,6 +3753,11 @@
       "from": "GITHUB_CREATE_A_CODESPACE_FOR_THE_AUTHENTICATED_USER",
       "to": "GITHUB_UPDATE_CODESPACE",
       "label": "codespace_name"
+    },
+    {
+      "from": "GITHUB_CREATE_A_CODESPACE_IN_A_REPOSITORY",
+      "to": "GITHUB_GET_COMMIT_STATUSES",
+      "label": "ref"
     },
     {
       "from": "GITHUB_CREATE_A_CODESPACE_IN_A_REPOSITORY",
@@ -4050,6 +4050,11 @@
       "label": "project_number"
     },
     {
+      "from": "GITHUB_CREATE_BRANCH",
+      "to": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
+      "label": "ref"
+    },
+    {
       "from": "GITHUB_CREATE_DEPLOYMENT_PROTECTION_RULE",
       "to": "GITHUB_DISABLE_A_CUSTOM_PROTECTION_RULE_FOR_AN_ENVIRONMENT",
       "label": "protection_rule_id"
@@ -4071,18 +4076,8 @@
     },
     {
       "from": "GITHUB_CREATE_OR_UPDATE_AN_ENVIRONMENT",
-      "to": "GITHUB_DELETE_ENVIRONMENT_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_CREATE_OR_UPDATE_AN_ENVIRONMENT",
       "to": "GITHUB_DISABLE_A_CUSTOM_PROTECTION_RULE_FOR_AN_ENVIRONMENT",
       "label": "protection_rule_id"
-    },
-    {
-      "from": "GITHUB_CREATE_OR_UPDATE_AN_ENVIRONMENT",
-      "to": "GITHUB_GET_AN_ENVIRONMENT_VARIABLE",
-      "label": "name"
     },
     {
       "from": "GITHUB_CREATE_OR_UPDATE_CUSTOM_PROPERTIES_FOR_AN_ORG",
@@ -4093,11 +4088,6 @@
       "from": "GITHUB_CREATE_SPONSORS_TIER",
       "to": "GITHUB_PUBLISH_SPONSORS_TIER_GRAPH_QL",
       "label": "tierId"
-    },
-    {
-      "from": "GITHUB_CREATE_USER_LIST",
-      "to": "GITHUB_CREATE_VIEW_FOR_USER_PROJECT",
-      "label": "user_id"
     },
     {
       "from": "GITHUB_CREATE_USER_LIST",
@@ -4161,11 +4151,6 @@
     },
     {
       "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_CREATE_A_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
       "to": "GITHUB_CREATE_A_REPLY_FOR_A_REVIEW_COMMENT",
       "label": "pull_number"
     },
@@ -4178,16 +4163,6 @@
       "from": "GITHUB_FIND_PULL_REQUESTS",
       "to": "GITHUB_CREATE_A_REVIEW_FOR_A_PULL_REQUEST",
       "label": "pull_number"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_DELETE_A_REFERENCE",
-      "label": "ref"
     },
     {
       "from": "GITHUB_FIND_PULL_REQUESTS",
@@ -4206,16 +4181,6 @@
     },
     {
       "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_DOWNLOAD_A_REPOSITORY_ARCHIVE_TAR",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_DOWNLOAD_A_REPOSITORY_ARCHIVE_ZIP",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
       "to": "GITHUB_GET_A_BLOB",
       "label": "file_sha"
     },
@@ -4226,43 +4191,13 @@
     },
     {
       "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_GET_A_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
       "to": "GITHUB_GET_A_REVIEW_FOR_A_PULL_REQUEST",
       "label": "pull_number"
     },
     {
       "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_GET_COMMIT_STATUSES",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_GET_GRAPHQL_NODE",
-      "label": "id"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
       "to": "GITHUB_GET_PULL_REQUEST_REVIEW_PROTECTION",
       "label": "branch"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE",
-      "label": "ref"
     },
     {
       "from": "GITHUB_FIND_PULL_REQUESTS",
@@ -4273,11 +4208,6 @@
       "from": "GITHUB_FIND_PULL_REQUESTS",
       "to": "GITHUB_LIST_COMMITS_ON_A_PULL_REQUEST",
       "label": "pull_number"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_LIST_MATCHING_REFERENCES",
-      "label": "ref"
     },
     {
       "from": "GITHUB_FIND_PULL_REQUESTS",
@@ -4298,11 +4228,6 @@
       "from": "GITHUB_FIND_PULL_REQUESTS",
       "to": "GITHUB_LIST_REVIEWS_FOR_A_PULL_REQUEST",
       "label": "pull_number"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_LOOKUP_GITHUB_RESOURCE",
-      "label": "url"
     },
     {
       "from": "GITHUB_FIND_PULL_REQUESTS",
@@ -4356,11 +4281,6 @@
     },
     {
       "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_UPDATE_A_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
       "to": "GITHUB_UPDATE_PULL_REQUEST_REVIEW",
       "label": "pull_number"
     },
@@ -4370,19 +4290,29 @@
       "label": "branch"
     },
     {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_UPLOAD_SARIF_ANALYSIS",
-      "label": "ref"
+      "from": "GITHUB_GET_A_BRANCH",
+      "to": "GITHUB_CREATE_BRANCH",
+      "label": "sha"
     },
     {
-      "from": "GITHUB_FIND_PULL_REQUESTS",
-      "to": "GITHUB_VERIFY_DEV_CONTAINER_PERMISSIONS_ACCEPTED",
-      "label": "ref"
+      "from": "GITHUB_GET_A_COMMIT",
+      "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
+      "label": "sha"
     },
     {
-      "from": "GITHUB_GET_A_REPOSITORY_PUBLIC_KEY",
-      "to": "GITHUB_CREATE_OR_UPDATE_AN_ENVIRONMENT_SECRET",
-      "label": "key_id"
+      "from": "GITHUB_GET_A_COMMIT",
+      "to": "GITHUB_GET_GIST_REVISION",
+      "label": "sha"
+    },
+    {
+      "from": "GITHUB_GET_A_PULL_REQUEST",
+      "to": "GITHUB_CREATE_BRANCH",
+      "label": "sha"
+    },
+    {
+      "from": "GITHUB_GET_A_PULL_REQUEST",
+      "to": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
+      "label": "ref"
     },
     {
       "from": "GITHUB_GET_A_REPOSITORY_README",
@@ -4398,11 +4328,6 @@
       "from": "GITHUB_GET_A_SELF_HOSTED_RUNNER_FOR_A_REPOSITORY",
       "to": "GITHUB_CREATE_JIT_RUNNER_CONFIG",
       "label": "runner_group_id"
-    },
-    {
-      "from": "GITHUB_GET_A_SELF_HOSTED_RUNNER_FOR_A_REPOSITORY",
-      "to": "GITHUB_REMOVE_CUSTOM_LABEL_FROM_REPO_RUNNER",
-      "label": "name"
     },
     {
       "from": "GITHUB_GET_A_SELF_HOSTED_RUNNER_FOR_AN_ORGANIZATION",
@@ -4435,29 +4360,9 @@
       "label": "head"
     },
     {
-      "from": "GITHUB_GET_ALL_API_VERSIONS",
-      "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
-      "label": "version"
-    },
-    {
-      "from": "GITHUB_GET_AN_ENVIRONMENT",
-      "to": "GITHUB_GET_AN_ENVIRONMENT_VARIABLE",
+      "from": "GITHUB_GET_AN_ISSUE",
+      "to": "GITHUB_REMOVE_A_LABEL_FROM_AN_ISSUE",
       "label": "name"
-    },
-    {
-      "from": "GITHUB_GET_AN_ENVIRONMENT_PUBLIC_KEY",
-      "to": "GITHUB_CREATE_OR_UPDATE_AN_ENVIRONMENT_SECRET",
-      "label": "key_id"
-    },
-    {
-      "from": "GITHUB_GET_AN_ORGANIZATION",
-      "to": "GITHUB_ADD_SELECTED_REPOSITORY_TO_ORGANIZATION_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_GET_AN_ORGANIZATION_PUBLIC_KEY",
-      "to": "GITHUB_CREATE_OR_UPDATE_AN_ORGANIZATION_SECRET",
-      "label": "key_id"
     },
     {
       "from": "GITHUB_GET_CATALOG_MODELS",
@@ -4470,29 +4375,9 @@
       "label": "model"
     },
     {
-      "from": "GITHUB_GET_DEPLOYMENT_BRANCH_POLICY",
-      "to": "GITHUB_UPDATE_A_DEPLOYMENT_BRANCH_POLICY",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_GET_INFORMATION_ABOUT_A_SARIF_UPLOAD",
-      "to": "GITHUB_UPLOAD_SARIF_ANALYSIS",
-      "label": "sarif"
-    },
-    {
       "from": "GITHUB_GET_ORG_OIDC_SUBJECT_CLAIM_TEMPLATE",
       "to": "GITHUB_CONFIGURE_OIDC_SUBJECT_CLAIM_TEMPLATE",
       "label": "include_claim_keys"
-    },
-    {
-      "from": "GITHUB_GET_ORGANIZATION_PUBLIC_KEY",
-      "to": "GITHUB_CREATE_OR_UPDATE_AN_ORGANIZATION_SECRET",
-      "label": "key_id"
-    },
-    {
-      "from": "GITHUB_GET_ORGANIZATION_PUBLIC_KEY_FOR_DEPENDABOT",
-      "to": "GITHUB_CREATE_OR_UPDATE_AN_ORGANIZATION_SECRET",
-      "label": "key_id"
     },
     {
       "from": "GITHUB_GET_ORGANIZATION_TEAMS",
@@ -4530,11 +4415,6 @@
       "label": "team_slug"
     },
     {
-      "from": "GITHUB_GET_PUBLIC_KEY_FOR_SECRET_ENCRYPTION",
-      "to": "GITHUB_CREATE_OR_UPDATE_AN_ENVIRONMENT_SECRET",
-      "label": "key_id"
-    },
-    {
       "from": "GITHUB_GET_PULL_REQUESTS",
       "to": "GITHUB_CHECK_IF_PULL_REQUEST_HAS_BEEN_MERGED",
       "label": "pull_number"
@@ -4563,6 +4443,36 @@
       "from": "GITHUB_GET_PULL_REQUESTS",
       "to": "GITHUB_UPDATE_PULL_REQUEST_REVIEW",
       "label": "pull_number"
+    },
+    {
+      "from": "GITHUB_GET_THE_AUTHENTICATED_USER",
+      "to": "GITHUB_GET_A_USER",
+      "label": "username"
+    },
+    {
+      "from": "GITHUB_GET_THE_AUTHENTICATED_USER",
+      "to": "GITHUB_LIST_ORGANIZATIONS_FOR_A_USER",
+      "label": "username"
+    },
+    {
+      "from": "GITHUB_GET_THE_AUTHENTICATED_USER",
+      "to": "GITHUB_LIST_ORGANIZATIONS_FOR_USER",
+      "label": "username"
+    },
+    {
+      "from": "GITHUB_GET_THE_AUTHENTICATED_USER",
+      "to": "GITHUB_LIST_REPOSITORIES_FOR_A_USER",
+      "label": "username"
+    },
+    {
+      "from": "GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE",
+      "to": "GITHUB_CREATE_A_REFERENCE",
+      "label": "sha"
+    },
+    {
+      "from": "GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE",
+      "to": "GITHUB_UPDATE_A_REFERENCE",
+      "label": "sha"
     },
     {
       "from": "GITHUB_GET_THE_LATEST_RELEASE",
@@ -4618,11 +4528,6 @@
       "from": "GITHUB_LIST_ARTIFACTS_FOR_A_REPOSITORY",
       "to": "GITHUB_DOWNLOAD_AN_ARTIFACT",
       "label": "artifact_id"
-    },
-    {
-      "from": "GITHUB_LIST_ARTIFACTS_FOR_A_REPOSITORY",
-      "to": "GITHUB_GET_A_REPOSITORY_VARIABLE",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_ARTIFACTS_FOR_A_REPOSITORY",
@@ -4691,58 +4596,13 @@
     },
     {
       "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_CREATE_A_DEPLOYMENT",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_CREATE_A_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_CREATE_A_REFERENCE",
-      "label": "sha"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
-      "label": "sha"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_CREATE_A_WORKFLOW_DISPATCH_EVENT",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
       "to": "GITHUB_CREATE_BRANCH",
       "label": "branch_name"
     },
     {
       "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_CREATE_BRANCH",
-      "label": "sha"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
       "to": "GITHUB_CREATE_COMMIT_SIGNATURE_PROTECTION",
       "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_DELETE_A_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_DELETE_A_REPOSITORY_VARIABLE",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_BRANCHES",
@@ -4766,23 +4626,8 @@
     },
     {
       "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_DELETE_LABEL",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
       "to": "GITHUB_DELETE_PULL_REQUEST_REVIEW_PROTECTION",
       "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_DOWNLOAD_A_REPOSITORY_ARCHIVE_TAR",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_DOWNLOAD_A_REPOSITORY_ARCHIVE_ZIP",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_BRANCHES",
@@ -4793,16 +4638,6 @@
       "from": "GITHUB_LIST_BRANCHES",
       "to": "GITHUB_GET_A_BRANCH",
       "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_GET_A_COMMIT",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_GET_A_REFERENCE",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_BRANCHES",
@@ -4826,11 +4661,6 @@
     },
     {
       "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_GET_COMMIT_STATUSES",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
       "to": "GITHUB_GET_PULL_REQUEST_REVIEW_PROTECTION",
       "label": "branch"
     },
@@ -4851,11 +4681,6 @@
     },
     {
       "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
       "to": "GITHUB_GET_USERS_WITH_ACCESS_TO_THE_PROTECTED_BRANCH",
       "label": "branch"
     },
@@ -4863,21 +4688,6 @@
       "from": "GITHUB_LIST_BRANCHES",
       "to": "GITHUB_LIST_APPS_WITH_ACCESS_TO_THE_PROTECTED_BRANCH",
       "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_LIST_MATCHING_REFERENCES",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_BRANCHES",
@@ -4946,26 +4756,6 @@
     },
     {
       "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_UPDATE_A_DEPLOYMENT_BRANCH_POLICY",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_UPDATE_A_LABEL",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_UPDATE_A_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_UPDATE_A_REFERENCE",
-      "label": "sha"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
       "to": "GITHUB_UPDATE_BRANCH_PROTECTION",
       "label": "branch"
     },
@@ -4980,24 +4770,9 @@
       "label": "branch"
     },
     {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_UPLOAD_SARIF_ANALYSIS",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES",
-      "to": "GITHUB_VERIFY_DEV_CONTAINER_PERMISSIONS_ACCEPTED",
-      "label": "ref"
-    },
-    {
       "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
       "to": "GITHUB_COMMIT_MULTIPLE_FILES",
       "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
-      "to": "GITHUB_CREATE_A_COMMIT_STATUS",
-      "label": "sha"
     },
     {
       "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
@@ -5013,11 +4788,6 @@
       "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
       "to": "GITHUB_GET_A_BRANCH",
       "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
-      "to": "GITHUB_GET_A_COMMIT",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
@@ -5095,11 +4865,6 @@
       "label": "branch"
     },
     {
-      "from": "GITHUB_LIST_BRANCHES_FOR_HEAD_COMMIT",
-      "to": "GITHUB_UPLOAD_SARIF_ANALYSIS",
-      "label": "ref"
-    },
-    {
       "from": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
       "to": "GITHUB_CREATE_A_CHECK_RUN",
       "label": "head_sha"
@@ -5153,11 +4918,6 @@
       "from": "GITHUB_LIST_CHECK_RUNS_IN_A_CHECK_SUITE",
       "to": "GITHUB_LIST_CHECK_RUN_ANNOTATIONS",
       "label": "check_run_id"
-    },
-    {
-      "from": "GITHUB_LIST_CHECK_RUNS_IN_A_CHECK_SUITE",
-      "to": "GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE",
@@ -5216,18 +4976,8 @@
     },
     {
       "from": "GITHUB_LIST_CODES_OF_CONDUCT",
-      "to": "GITHUB_CREATE_A_GITHUB_APP_FROM_A_MANIFEST",
-      "label": "code"
-    },
-    {
-      "from": "GITHUB_LIST_CODES_OF_CONDUCT",
       "to": "GITHUB_GET_CODE_OF_CONDUCT",
       "label": "key"
-    },
-    {
-      "from": "GITHUB_LIST_CODES_OF_CONDUCT_GRAPHQL",
-      "to": "GITHUB_CREATE_A_GITHUB_APP_FROM_A_MANIFEST",
-      "label": "code"
     },
     {
       "from": "GITHUB_LIST_CODES_OF_CONDUCT_GRAPHQL",
@@ -5238,11 +4988,6 @@
       "from": "GITHUB_LIST_CODES_OF_CONDUCT_GRAPHQL",
       "to": "GITHUB_GET_CODE_OF_CONDUCT_GRAPH_QL",
       "label": "key"
-    },
-    {
-      "from": "GITHUB_LIST_CODES_OF_CONDUCT_GRAPHQL",
-      "to": "GITHUB_GET_REPOSITORY_GRAPH_QL",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_CODESPACES_FOR_A_USER_IN_ORGANIZATION",
@@ -5258,11 +5003,6 @@
       "from": "GITHUB_LIST_CODESPACES_FOR_THE_AUTHENTICATED_USER",
       "to": "GITHUB_CREATE_A_REPOSITORY_FROM_AN_UNPUBLISHED_CODESPACE",
       "label": "codespace_name"
-    },
-    {
-      "from": "GITHUB_LIST_CODESPACES_FOR_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_CREATE_USER_LIST",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_CODESPACES_FOR_THE_AUTHENTICATED_USER",
@@ -5321,11 +5061,6 @@
     },
     {
       "from": "GITHUB_LIST_CODESPACES_FOR_THE_ORGANIZATION",
-      "to": "GITHUB_ADD_SELECTED_REPOSITORY_TO_ORGANIZATION_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_CODESPACES_FOR_THE_ORGANIZATION",
       "to": "GITHUB_DELETE_ORG_CODESPACE",
       "label": "codespace_name"
     },
@@ -5333,11 +5068,6 @@
       "from": "GITHUB_LIST_CODESPACES_FOR_THE_ORGANIZATION",
       "to": "GITHUB_STOP_A_CODESPACE_FOR_AN_ORGANIZATION_USER",
       "label": "codespace_name"
-    },
-    {
-      "from": "GITHUB_LIST_COMMENT_CHANGES",
-      "to": "GITHUB_REVIEW_PENDING_DEPLOYMENTS_FOR_A_WORKFLOW_RUN",
-      "label": "comment"
     },
     {
       "from": "GITHUB_LIST_COMMIT_COMMENTS_FOR_A_REPOSITORY",
@@ -5441,21 +5171,6 @@
     },
     {
       "from": "GITHUB_LIST_COMMITS",
-      "to": "GITHUB_CREATE_A_REFERENCE",
-      "label": "sha"
-    },
-    {
-      "from": "GITHUB_LIST_COMMITS",
-      "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
-      "label": "sha"
-    },
-    {
-      "from": "GITHUB_LIST_COMMITS",
-      "to": "GITHUB_CREATE_BRANCH",
-      "label": "sha"
-    },
-    {
-      "from": "GITHUB_LIST_COMMITS",
       "to": "GITHUB_GET_A_BLOB",
       "label": "file_sha"
     },
@@ -5481,11 +5196,6 @@
     },
     {
       "from": "GITHUB_LIST_COMMITS",
-      "to": "GITHUB_UPDATE_A_REFERENCE",
-      "label": "sha"
-    },
-    {
-      "from": "GITHUB_LIST_COMMITS",
       "to": "GITHUB_UPLOAD_SARIF_ANALYSIS",
       "label": "commit_sha"
     },
@@ -5506,11 +5216,6 @@
     },
     {
       "from": "GITHUB_LIST_CUSTOM_PROPERTIES_FOR_AN_ORGANIZATION",
-      "to": "GITHUB_CREATE_OR_UPDATE_CUSTOM_PROPERTIES_FOR_AN_ORG",
-      "label": "properties"
-    },
-    {
-      "from": "GITHUB_LIST_CUSTOM_PROPERTIES_FOR_AN_ORGANIZATION",
       "to": "GITHUB_CREATE_OR_UPDATE_CUSTOM_PROPERTY_ORG",
       "label": "custom_property_name"
     },
@@ -5521,33 +5226,8 @@
     },
     {
       "from": "GITHUB_LIST_CUSTOM_PROPERTIES_FOR_AN_ORGANIZATION",
-      "to": "GITHUB_MANAGE_CUSTOM_PROPERTIES_FOR_ORG_REPOS",
-      "label": "properties"
-    },
-    {
-      "from": "GITHUB_LIST_CUSTOM_PROPERTIES_FOR_AN_ORGANIZATION",
       "to": "GITHUB_REMOVE_A_CUSTOM_PROPERTY_FOR_AN_ORGANIZATION",
       "label": "custom_property_name"
-    },
-    {
-      "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_A_REPOSITORY",
-      "to": "GITHUB_CREATE_A_REPOSITORY_VARIABLE",
-      "label": "value"
-    },
-    {
-      "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_A_REPOSITORY",
-      "to": "GITHUB_CREATE_AN_ENVIRONMENT_VARIABLE",
-      "label": "value"
-    },
-    {
-      "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_A_REPOSITORY",
-      "to": "GITHUB_CREATE_OR_UPDATE_AN_ENVIRONMENT_SECRET",
-      "label": "encrypted_value"
-    },
-    {
-      "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_A_REPOSITORY",
-      "to": "GITHUB_UPSERT_REPO_CUSTOM_PROPERTY_VALUES",
-      "label": "properties"
     },
     {
       "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_ORG_REPOS",
@@ -5563,21 +5243,6 @@
       "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_ORG_REPOS",
       "to": "GITHUB_ADD_SELECTED_REPOSITORY_TO_ORGANIZATION_VARIABLE",
       "label": "repository_id"
-    },
-    {
-      "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_ORG_REPOS",
-      "to": "GITHUB_CREATE_AN_ORGANIZATION_VARIABLE",
-      "label": "value"
-    },
-    {
-      "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_ORG_REPOS",
-      "to": "GITHUB_CREATE_OR_UPDATE_AN_ORGANIZATION_SECRET",
-      "label": "encrypted_value"
-    },
-    {
-      "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_ORG_REPOS",
-      "to": "GITHUB_CREATE_OR_UPDATE_CUSTOM_PROPERTIES_FOR_AN_ORG",
-      "label": "properties"
     },
     {
       "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_ORG_REPOS",
@@ -5598,11 +5263,6 @@
       "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_ORG_REPOS",
       "to": "GITHUB_GET_ORGANIZATION_CUSTOM_PROPERTY",
       "label": "custom_property_name"
-    },
-    {
-      "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_ORG_REPOS",
-      "to": "GITHUB_MANAGE_CUSTOM_PROPERTIES_FOR_ORG_REPOS",
-      "label": "properties"
     },
     {
       "from": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_ORG_REPOS",
@@ -5651,16 +5311,6 @@
     },
     {
       "from": "GITHUB_LIST_DEPLOY_KEYS",
-      "to": "GITHUB_CREATE_A_DEPLOY_KEY",
-      "label": "key"
-    },
-    {
-      "from": "GITHUB_LIST_DEPLOY_KEYS",
-      "to": "GITHUB_CREATE_OR_UPDATE_AN_ENVIRONMENT_SECRET",
-      "label": "key_id"
-    },
-    {
-      "from": "GITHUB_LIST_DEPLOY_KEYS",
       "to": "GITHUB_DELETE_DEPLOY_KEY",
       "label": "key_id"
     },
@@ -5698,6 +5348,11 @@
       "from": "GITHUB_LIST_DEPLOYMENTS",
       "to": "GITHUB_CANCEL_GITHUB_PAGES_DEPLOYMENT",
       "label": "pages_deployment_id"
+    },
+    {
+      "from": "GITHUB_LIST_DEPLOYMENTS",
+      "to": "GITHUB_CREATE_A_DEPLOYMENT",
+      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_DEPLOYMENTS",
@@ -5781,23 +5436,8 @@
     },
     {
       "from": "GITHUB_LIST_ENVIRONMENT_SECRETS",
-      "to": "GITHUB_DELETE_ENVIRONMENT_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENT_SECRETS",
       "to": "GITHUB_GET_AN_ENVIRONMENT_SECRET",
       "label": "secret_name"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENT_SECRETS",
-      "to": "GITHUB_GET_AN_ENVIRONMENT_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENT_SECRETS",
-      "to": "GITHUB_UPDATE_AN_ENVIRONMENT_VARIABLE",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_ENVIRONMENT_VARIABLES",
@@ -5823,11 +5463,6 @@
       "from": "GITHUB_LIST_ENVIRONMENTS",
       "to": "GITHUB_CREATE_AN_ENVIRONMENT_VARIABLE",
       "label": "environment_name"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENTS",
-      "to": "GITHUB_CREATE_COMMIT_SIGNATURE_PROTECTION",
-      "label": "branch"
     },
     {
       "from": "GITHUB_LIST_ENVIRONMENTS",
@@ -5866,11 +5501,6 @@
     },
     {
       "from": "GITHUB_LIST_ENVIRONMENTS",
-      "to": "GITHUB_DELETE_ENVIRONMENT_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENTS",
       "to": "GITHUB_DISABLE_A_CUSTOM_PROTECTION_RULE_FOR_AN_ENVIRONMENT",
       "label": "environment_name"
     },
@@ -5898,11 +5528,6 @@
       "from": "GITHUB_LIST_ENVIRONMENTS",
       "to": "GITHUB_GET_AN_ENVIRONMENT_VARIABLE",
       "label": "environment_name"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENTS",
-      "to": "GITHUB_GET_COMMIT_SIGNATURE_PROTECTION",
-      "label": "branch"
     },
     {
       "from": "GITHUB_LIST_ENVIRONMENTS",
@@ -5936,48 +5561,8 @@
     },
     {
       "from": "GITHUB_LIST_ENVIRONMENTS",
-      "to": "GITHUB_REMOVE_APP_ACCESS_RESTRICTIONS",
-      "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENTS",
-      "to": "GITHUB_REMOVE_STATUS_CHECK_CONTEXTS",
-      "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENTS",
-      "to": "GITHUB_REMOVE_STATUS_CHECK_PROTECTION",
-      "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENTS",
-      "to": "GITHUB_REMOVE_USER_ACCESS_RESTRICTIONS",
-      "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENTS",
       "to": "GITHUB_REVIEW_DEPLOYMENT_PROTECTION_RULES",
       "label": "environment_name"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENTS",
-      "to": "GITHUB_SET_APP_ACCESS_RESTRICTIONS",
-      "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENTS",
-      "to": "GITHUB_SET_STATUS_CHECK_CONTEXTS",
-      "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENTS",
-      "to": "GITHUB_SET_TEAM_ACCESS_RESTRICTIONS",
-      "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_ENVIRONMENTS",
-      "to": "GITHUB_SET_USER_ACCESS_RESTRICTIONS",
-      "label": "branch"
     },
     {
       "from": "GITHUB_LIST_ENVIRONMENTS",
@@ -5988,11 +5573,6 @@
       "from": "GITHUB_LIST_ENVIRONMENTS",
       "to": "GITHUB_UPDATE_AN_ENVIRONMENT_VARIABLE",
       "label": "environment_name"
-    },
-    {
-      "from": "GITHUB_LIST_FOLLOWERS_OF_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_GET_REPOSITORY_OWNER",
-      "label": "login"
     },
     {
       "from": "GITHUB_LIST_GIST_COMMENTS",
@@ -6008,11 +5588,6 @@
       "from": "GITHUB_LIST_GIST_COMMENTS",
       "to": "GITHUB_UPDATE_A_GIST_COMMENT",
       "label": "comment_id"
-    },
-    {
-      "from": "GITHUB_LIST_GIST_COMMITS",
-      "to": "GITHUB_GET_GIST_REVISION",
-      "label": "sha"
     },
     {
       "from": "GITHUB_LIST_GISTS_FOR_THE_AUTHENTICATED_USER",
@@ -6091,6 +5666,11 @@
     },
     {
       "from": "GITHUB_LIST_GITHUB_ACTIONS_CACHES_FOR_A_REPOSITORY",
+      "to": "GITHUB_CLEAR_REPOSITORY_CACHE_BY_KEY",
+      "label": "key"
+    },
+    {
+      "from": "GITHUB_LIST_GITHUB_ACTIONS_CACHES_FOR_A_REPOSITORY",
       "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
       "label": "version"
     },
@@ -6118,11 +5698,6 @@
       "from": "GITHUB_LIST_GLOBAL_SECURITY_ADVISORIES",
       "to": "GITHUB_GET_REPOSITORY_SECURITY_ADVISORY",
       "label": "ghsa_id"
-    },
-    {
-      "from": "GITHUB_LIST_GPG_KEYS_FOR_A_USER",
-      "to": "GITHUB_CREATE_OR_UPDATE_AN_ORGANIZATION_SECRET",
-      "label": "key_id"
     },
     {
       "from": "GITHUB_LIST_INSTALLATION_REQUESTS_FOR_THE_AUTHENTICATED_APP",
@@ -6581,11 +6156,6 @@
     },
     {
       "from": "GITHUB_LIST_LABELS_FOR_A_REPOSITORY",
-      "to": "GITHUB_REMOVE_A_LABEL_FROM_AN_ISSUE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_LABELS_FOR_A_REPOSITORY",
       "to": "GITHUB_UPDATE_A_LABEL",
       "label": "name"
     },
@@ -6606,12 +6176,17 @@
     },
     {
       "from": "GITHUB_LIST_LABELS_FOR_ISSUES_IN_A_MILESTONE",
+      "to": "GITHUB_DELETE_LABEL",
+      "label": "name"
+    },
+    {
+      "from": "GITHUB_LIST_LABELS_FOR_ISSUES_IN_A_MILESTONE",
       "to": "GITHUB_GET_LABEL",
       "label": "name"
     },
     {
-      "from": "GITHUB_LIST_LABELS_FOR_SELF_HOSTED_RUNNER_ORG",
-      "to": "GITHUB_REMOVE_CUSTOM_LABEL_FROM_SELF_HOSTED_RUNNER",
+      "from": "GITHUB_LIST_LABELS_FOR_ISSUES_IN_A_MILESTONE",
+      "to": "GITHUB_UPDATE_A_LABEL",
       "label": "name"
     },
     {
@@ -6623,11 +6198,6 @@
       "from": "GITHUB_LIST_LICENSES_GRAPH_QL",
       "to": "GITHUB_GET_LICENSE_GRAPH_QL",
       "label": "key"
-    },
-    {
-      "from": "GITHUB_LIST_LICENSES_GRAPH_QL",
-      "to": "GITHUB_GET_REPOSITORY_GRAPH_QL",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_MILESTONES",
@@ -6666,16 +6236,6 @@
     },
     {
       "from": "GITHUB_LIST_NOTIFICATIONS",
-      "to": "GITHUB_GET_GRAPHQL_NODE",
-      "label": "id"
-    },
-    {
-      "from": "GITHUB_LIST_NOTIFICATIONS",
-      "to": "GITHUB_LOOKUP_GITHUB_RESOURCE",
-      "label": "url"
-    },
-    {
-      "from": "GITHUB_LIST_NOTIFICATIONS",
       "to": "GITHUB_MARK_A_THREAD_AS_DONE",
       "label": "thread_id"
     },
@@ -6698,6 +6258,11 @@
       "from": "GITHUB_LIST_ORG_ISSUES_FOR_THE_AUTHENTICATED_USER",
       "to": "GITHUB_CHECK_IF_USER_CAN_BE_ASSIGNED_TO_ISSUE",
       "label": "issue_number"
+    },
+    {
+      "from": "GITHUB_LIST_ORG_PACKAGE_VERSIONS",
+      "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
+      "label": "version"
     },
     {
       "from": "GITHUB_LIST_ORG_PACKAGE_VERSIONS",
@@ -6741,11 +6306,6 @@
     },
     {
       "from": "GITHUB_LIST_ORG_REPOS_WITH_GITHUB_ACTIONS_ENABLED",
-      "to": "GITHUB_DELETE_ORGANIZATION_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_ORG_REPOS_WITH_GITHUB_ACTIONS_ENABLED",
       "to": "GITHUB_DISABLE_REPOSITORY_ACTIONS_IN_ORG",
       "label": "repository_id"
     },
@@ -6753,16 +6313,6 @@
       "from": "GITHUB_LIST_ORG_REPOS_WITH_GITHUB_ACTIONS_ENABLED",
       "to": "GITHUB_ENABLE_REPO_FOR_GITHUB_ACTIONS",
       "label": "repository_id"
-    },
-    {
-      "from": "GITHUB_LIST_ORG_REPOS_WITH_GITHUB_ACTIONS_ENABLED",
-      "to": "GITHUB_GET_AN_ORGANIZATION_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_ORG_REPOS_WITH_GITHUB_ACTIONS_ENABLED",
-      "to": "GITHUB_LIST_SELECTED_REPOS_ORG_VARIABLE",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_ORG_REPOS_WITH_GITHUB_ACTIONS_ENABLED",
@@ -6782,22 +6332,7 @@
     {
       "from": "GITHUB_LIST_ORG_REPOS_WITH_GITHUB_ACTIONS_ENABLED",
       "to": "GITHUB_REMOVE_SELECTED_REPO_FROM_ORG_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_ORG_REPOS_WITH_GITHUB_ACTIONS_ENABLED",
-      "to": "GITHUB_REMOVE_SELECTED_REPO_FROM_ORG_VARIABLE",
       "label": "repository_id"
-    },
-    {
-      "from": "GITHUB_LIST_ORG_REPOS_WITH_GITHUB_ACTIONS_ENABLED",
-      "to": "GITHUB_SET_SELECTED_REPOS_FOR_ORG_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_ORG_REPOS_WITH_GITHUB_ACTIONS_ENABLED",
-      "to": "GITHUB_UPDATE_AN_ORGANIZATION_VARIABLE",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_ORG_RESOURCE_ACCESS_TOKENS",
@@ -6848,6 +6383,11 @@
       "from": "GITHUB_LIST_ORG_RESOURCES_WITH_PERSONAL_TOKENS",
       "to": "GITHUB_REVIEW_ACCESS_WITH_PERSONAL_TOKEN",
       "label": "pat_request_id"
+    },
+    {
+      "from": "GITHUB_LIST_ORG_RESOURCES_WITH_PERSONAL_TOKENS",
+      "to": "GITHUB_REVIEW_RESOURCE_REQUESTS_WITH_FINE_GRAINED_TOKENS",
+      "label": "pat_request_ids"
     },
     {
       "from": "GITHUB_LIST_ORG_SECRETS_WITHOUT_VALUES",
@@ -7050,396 +6590,6 @@
       "label": "codespace_name"
     },
     {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_ADD_A_REPOSITORY_COLLABORATOR",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_ADD_FIELD_TO_USER_PROJECT",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_ADD_ITEM_TO_USER_PROJECT",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_ADD_OR_UPDATE_TEAM_MEMBERSHIP_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_ADD_PROJECT_COLLABORATOR",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_ADD_SELECTED_REPOSITORY_TO_ORGANIZATION_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_ASSIGN_ORGANIZATION_ROLE_TO_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_BLOCK_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_BLOCK_USER_FROM_ORGANIZATION",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_CHECK_FOLLOWING",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_CHECK_IF_USER_FOLLOWS_ANOTHER_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_CHECK_IF_USER_IS_BLOCKED_BY_AUTHENTICATED_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_CHECK_IF_USER_IS_BLOCKED_BY_ORGANIZATION",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_CHECK_IF_USER_IS_REPOSITORY_COLLABORATOR",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_CHECK_PERSON_FOLLOWED_BY_AUTH_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_CHECK_PUBLIC_ORGANIZATION_MEMBERSHIP_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_CONVERT_ORG_MEMBER_TO_OUTSIDE_COLLABORATOR",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_CREATE_DRAFT_ITEM_FOR_USER_PROJECT",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_DELETE_ORG_CODESPACE",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_DELETE_PACKAGE_VERSION_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_DELETE_PROJECT_ITEM_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_DELETE_USER_PACKAGE",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_FOLLOW_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_A_PACKAGE_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_A_PACKAGE_VERSION_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_BILLING_USAGE_REPORT_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_CONTEXTUAL_INFORMATION_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_GITHUB_BILLING_PREMIUM_REQUEST_USAGE_REPORT_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_GITHUB_BILLING_USAGE_SUMMARY_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_PROJECT_PERMISSION_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_REPOSITORY_PERMISSIONS_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_TEAM_MEMBERSHIP_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_USER_PROJECT_ITEM",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_USERS_ATTESTATIONS",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_GET_USERS_PROJECTS_V2",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_CODESPACES_FOR_A_USER_IN_ORGANIZATION",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_EVENTS_FOR_THE_AUTHENTICATED_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_EVENTS_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_EVENTS_RECEIVED_BY_THE_AUTHENTICATED_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_FOLLOWERS_OF_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_FOLLOWING_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_GISTS_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_GPG_KEYS_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_ORGANIZATION_EVENTS_FOR_THE_AUTHENTICATED_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_ORGANIZATIONS_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_ORGANIZATIONS_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_PACKAGE_VERSIONS_FOR_A_PACKAGE_OWNED_BY_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_PACKAGES_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_PROJECT_FIELDS_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_PROJECT_ITEMS_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_PROJECT_VIEW_ITEMS_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_PUBLIC_EVENTS_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_PUBLIC_EVENTS_RECEIVED_BY_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_PUBLIC_KEYS_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_REPOSITORIES_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_REPOSITORIES_STARRED_BY_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_REPOSITORIES_WATCHED_BY_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_SOCIAL_ACCOUNTS_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_SSH_SIGNING_KEYS_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_STARRED_REPOSITORIES_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_THE_PEOPLE_A_USER_FOLLOWS",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_LIST_USER_PROJECTS",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_REMOVE_A_REPOSITORY_COLLABORATOR",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_REMOVE_ALL_ORGANIZATION_ROLES_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_REMOVE_AN_ORGANIZATION_MEMBER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_REMOVE_AN_ORGANIZATION_ROLE_FROM_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_REMOVE_OUTSIDE_COLLABORATOR_FROM_AN_ORGANIZATION",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_REMOVE_PUBLIC_ORG_MEMBERSHIP",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_REMOVE_TEAM_MEMBERSHIP",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_REMOVE_TEAM_MEMBERSHIP_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_REMOVE_USER_AS_A_COLLABORATOR",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_RESTORE_A_PACKAGE_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_RESTORE_PACKAGE_VERSION_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_STOP_A_CODESPACE_FOR_AN_ORGANIZATION_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_UNBLOCK_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_UNBLOCK_USER_FROM_ORGANIZATION",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_MEMBERS",
-      "to": "GITHUB_UNFOLLOW_A_USER",
-      "label": "username"
-    },
-    {
       "from": "GITHUB_LIST_ORGANIZATION_MEMBERSHIPS_FOR_THE_AUTHENTICATED_U",
       "to": "GITHUB_FOLLOW_ORGANIZATION_GRAPHQL",
       "label": "organizationId"
@@ -7596,11 +6746,6 @@
     },
     {
       "from": "GITHUB_LIST_ORGANIZATION_SECRETS",
-      "to": "GITHUB_DELETE_ORGANIZATION_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_SECRETS",
       "to": "GITHUB_ENCRYPT_ORG_DEV_ENV_SECRET",
       "label": "secret_name"
     },
@@ -7608,11 +6753,6 @@
       "from": "GITHUB_LIST_ORGANIZATION_SECRETS",
       "to": "GITHUB_GET_AN_ORGANIZATION_SECRET",
       "label": "secret_name"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_SECRETS",
-      "to": "GITHUB_GET_AN_ORGANIZATION_VARIABLE",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_ORGANIZATION_SECRETS",
@@ -7630,19 +6770,9 @@
       "label": "secret_name"
     },
     {
-      "from": "GITHUB_LIST_ORGANIZATION_SECRETS",
-      "to": "GITHUB_UPDATE_AN_ORGANIZATION_VARIABLE",
-      "label": "name"
-    },
-    {
       "from": "GITHUB_LIST_ORGANIZATION_VARIABLES",
       "to": "GITHUB_ADD_SELECTED_REPOSITORY_TO_ORGANIZATION_VARIABLE",
       "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATION_VARIABLES",
-      "to": "GITHUB_CREATE_AN_ORGANIZATION_VARIABLE",
-      "label": "value"
     },
     {
       "from": "GITHUB_LIST_ORGANIZATION_VARIABLES",
@@ -13356,11 +12486,6 @@
     },
     {
       "from": "GITHUB_LIST_ORGANIZATIONS_FOR_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_LOOKUP_GITHUB_RESOURCE",
-      "label": "url"
-    },
-    {
-      "from": "GITHUB_LIST_ORGANIZATIONS_FOR_THE_AUTHENTICATED_USER",
       "to": "GITHUB_LOOKUP_ORGANIZATION_GRAPH_QL",
       "label": "login"
     },
@@ -14766,6 +13891,11 @@
     },
     {
       "from": "GITHUB_LIST_ORGANIZATIONS_FOR_USER",
+      "to": "GITHUB_LOOKUP_ORGANIZATION_GRAPH_QL",
+      "label": "login"
+    },
+    {
+      "from": "GITHUB_LIST_ORGANIZATIONS_FOR_USER",
       "to": "GITHUB_MANAGE_ACCESS_CONTROL_FOR_ORGANIZATION_CODESPACES",
       "label": "org"
     },
@@ -15083,6 +14213,11 @@
       "from": "GITHUB_LIST_OWNED_PACKAGE_VERSIONS",
       "to": "GITHUB_RESTORE_PACKAGE_VERSION_FOR_AN_ORGANIZATION",
       "label": "package_version_id"
+    },
+    {
+      "from": "GITHUB_LIST_PACKAGE_VERSIONS_FOR_A_PACKAGE_OWNED_BY_A_USER",
+      "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
+      "label": "version"
     },
     {
       "from": "GITHUB_LIST_PACKAGE_VERSIONS_FOR_A_PACKAGE_OWNED_BY_A_USER",
@@ -15405,16 +14540,6 @@
       "label": "event_type"
     },
     {
-      "from": "GITHUB_LIST_PUBLIC_EVENTS",
-      "to": "GITHUB_GET_REPOSITORY_OWNER",
-      "label": "login"
-    },
-    {
-      "from": "GITHUB_LIST_PUBLIC_EVENTS",
-      "to": "GITHUB_LOOKUP_ORGANIZATION_GRAPH_QL",
-      "label": "login"
-    },
-    {
       "from": "GITHUB_LIST_PUBLIC_EVENTS_FOR_A_NETWORK_OF_REPOSITORIES",
       "to": "GITHUB_CREATE_A_REPOSITORY_DISPATCH_EVENT",
       "label": "event_type"
@@ -15493,11 +14618,6 @@
       "from": "GITHUB_LIST_PUBLIC_GISTS",
       "to": "GITHUB_UPDATE_A_GIST_COMMENT",
       "label": "gist_id"
-    },
-    {
-      "from": "GITHUB_LIST_PUBLIC_KEYS_FOR_A_USER",
-      "to": "GITHUB_GET_CODE_OF_CONDUCT",
-      "label": "key"
     },
     {
       "from": "GITHUB_LIST_PUBLIC_REPOSITORIES",
@@ -16636,6 +15756,11 @@
     },
     {
       "from": "GITHUB_LIST_PUBLIC_REPOSITORIES",
+      "to": "GITHUB_GET_REPOSITORY_GRAPH_QL",
+      "label": "name"
+    },
+    {
+      "from": "GITHUB_LIST_PUBLIC_REPOSITORIES",
       "to": "GITHUB_GET_REPOSITORY_PERMISSIONS_FOR_A_USER",
       "label": "repo"
     },
@@ -17731,11 +16856,6 @@
     },
     {
       "from": "GITHUB_LIST_PULL_REQUESTS",
-      "to": "GITHUB_CREATE_A_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_PULL_REQUESTS",
       "to": "GITHUB_CREATE_A_REPLY_FOR_A_REVIEW_COMMENT",
       "label": "pull_number"
     },
@@ -17748,16 +16868,6 @@
       "from": "GITHUB_LIST_PULL_REQUESTS",
       "to": "GITHUB_CREATE_A_REVIEW_FOR_A_PULL_REQUEST",
       "label": "pull_number"
-    },
-    {
-      "from": "GITHUB_LIST_PULL_REQUESTS",
-      "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_PULL_REQUESTS",
-      "to": "GITHUB_DELETE_A_REFERENCE",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_PULL_REQUESTS",
@@ -17776,23 +16886,8 @@
     },
     {
       "from": "GITHUB_LIST_PULL_REQUESTS",
-      "to": "GITHUB_DOWNLOAD_A_REPOSITORY_ARCHIVE_TAR",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_PULL_REQUESTS",
-      "to": "GITHUB_DOWNLOAD_A_REPOSITORY_ARCHIVE_ZIP",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_PULL_REQUESTS",
       "to": "GITHUB_GET_A_PULL_REQUEST",
       "label": "pull_number"
-    },
-    {
-      "from": "GITHUB_LIST_PULL_REQUESTS",
-      "to": "GITHUB_GET_A_REFERENCE",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_PULL_REQUESTS",
@@ -17806,23 +16901,8 @@
     },
     {
       "from": "GITHUB_LIST_PULL_REQUESTS",
-      "to": "GITHUB_GET_COMMIT_STATUSES",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_PULL_REQUESTS",
       "to": "GITHUB_GET_PULL_REQUEST_REVIEW_PROTECTION",
       "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_PULL_REQUESTS",
-      "to": "GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_PULL_REQUESTS",
-      "to": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_PULL_REQUESTS",
@@ -17833,11 +16913,6 @@
       "from": "GITHUB_LIST_PULL_REQUESTS",
       "to": "GITHUB_LIST_COMMITS_ON_A_PULL_REQUEST",
       "label": "pull_number"
-    },
-    {
-      "from": "GITHUB_LIST_PULL_REQUESTS",
-      "to": "GITHUB_LIST_MATCHING_REFERENCES",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_PULL_REQUESTS",
@@ -17906,11 +16981,6 @@
     },
     {
       "from": "GITHUB_LIST_PULL_REQUESTS",
-      "to": "GITHUB_UPDATE_A_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_PULL_REQUESTS",
       "to": "GITHUB_UPDATE_PULL_REQUEST_REVIEW",
       "label": "pull_number"
     },
@@ -17918,11 +16988,6 @@
       "from": "GITHUB_LIST_PULL_REQUESTS",
       "to": "GITHUB_UPDATE_PULL_REQUEST_REVIEW_PROTECTION",
       "label": "branch"
-    },
-    {
-      "from": "GITHUB_LIST_PULL_REQUESTS",
-      "to": "GITHUB_VERIFY_DEV_CONTAINER_PERMISSIONS_ACCEPTED",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_PULL_REQUESTS_ASSOCIATED_WITH_A_COMMIT",
@@ -18051,11 +17116,6 @@
     },
     {
       "from": "GITHUB_LIST_RELEASES",
-      "to": "GITHUB_DELETE_LABEL",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_RELEASES",
       "to": "GITHUB_GET_A_RELEASE",
       "label": "release_id"
     },
@@ -18068,11 +17128,6 @@
       "from": "GITHUB_LIST_RELEASES",
       "to": "GITHUB_LIST_RELEASE_ASSETS",
       "label": "release_id"
-    },
-    {
-      "from": "GITHUB_LIST_RELEASES",
-      "to": "GITHUB_UPDATE_A_LABEL",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_RELEASES",
@@ -19246,11 +18301,6 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORIES",
-      "to": "GITHUB_GET_GITIGNORE_TEMPLATE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES",
       "to": "GITHUB_GET_INFORMATION_ABOUT_A_SARIF_UPLOAD",
       "label": "repo"
     },
@@ -19986,11 +19036,6 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORIES",
-      "to": "GITHUB_LOOKUP_TOPIC_BY_NAME",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES",
       "to": "GITHUB_MAP_A_COMMIT_AUTHOR",
       "label": "repo"
     },
@@ -20362,11 +19407,6 @@
     {
       "from": "GITHUB_LIST_REPOSITORIES",
       "to": "GITHUB_UPDATE_A_REPOSITORY_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES",
-      "to": "GITHUB_UPDATE_A_REPOSITORY_VARIABLE",
       "label": "repo"
     },
     {
@@ -20403,11 +19443,6 @@
       "from": "GITHUB_LIST_REPOSITORIES",
       "to": "GITHUB_UPDATE_GIT_LFS_PREFERENCE",
       "label": "repo"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES",
-      "to": "GITHUB_UPDATE_PROJECT_COLUMN",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_REPOSITORIES",
@@ -20483,11 +19518,6 @@
       "from": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
       "to": "GITHUB_ADD_ASSIGNEES_TO_AN_ISSUE",
       "label": "repo"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_ADD_FIELD_TO_USER_PROJECT",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
@@ -20891,8 +19921,8 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_CREATE_USER_LIST",
-      "label": "name"
+      "to": "GITHUB_CREATE_VIEW_FOR_USER_PROJECT",
+      "label": "user_id"
     },
     {
       "from": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
@@ -21531,11 +20561,6 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_GET_GITIGNORE_TEMPLATE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
       "to": "GITHUB_GET_INFORMATION_ABOUT_A_SARIF_UPLOAD",
       "label": "repo"
     },
@@ -22271,11 +21296,6 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_LOOKUP_TOPIC_BY_NAME",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
       "to": "GITHUB_MAP_A_COMMIT_AUTHOR",
       "label": "repo"
     },
@@ -22691,11 +21711,6 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_UPDATE_PROJECT_COLUMN",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
       "to": "GITHUB_UPDATE_PULL_REQUEST_REVIEW",
       "label": "repo"
     },
@@ -22746,11 +21761,6 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORIES_STARRED_BY_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_ADD_FIELD_TO_USER_PROJECT",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES_STARRED_BY_THE_AUTHENTICATED_USER",
       "to": "GITHUB_ADD_REPOSITORY_TO_APP_INSTALLATION",
       "label": "repository_id"
     },
@@ -22761,17 +21771,7 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORIES_STARRED_BY_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_CREATE_USER_LIST",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES_STARRED_BY_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_GET_GITIGNORE_TEMPLATE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES_STARRED_BY_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_LOOKUP_TOPIC_BY_NAME",
+      "to": "GITHUB_GET_REPOSITORY_GRAPH_QL",
       "label": "name"
     },
     {
@@ -22788,16 +21788,6 @@
       "from": "GITHUB_LIST_REPOSITORIES_STARRED_BY_THE_AUTHENTICATED_USER",
       "to": "GITHUB_UNLOCK_USER_REPOSITORY",
       "label": "repo_name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES_STARRED_BY_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_UPDATE_PROJECT_COLUMN",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORIES_WATCHED_BY_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_LOOKUP_TOPIC_BY_NAME",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_REPOSITORIES_WATCHED_BY_THE_AUTHENTICATED_USER",
@@ -23021,11 +22011,6 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORY_ORGANIZATION_VARIABLES",
-      "to": "GITHUB_CREATE_A_REPOSITORY_VARIABLE",
-      "label": "value"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_ORGANIZATION_VARIABLES",
       "to": "GITHUB_DELETE_A_REPOSITORY_VARIABLE",
       "label": "name"
     },
@@ -23037,11 +22022,6 @@
     {
       "from": "GITHUB_LIST_REPOSITORY_ORGANIZATION_VARIABLES",
       "to": "GITHUB_UPDATE_A_REPOSITORY_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_ORGANIZATION_VARIABLES",
-      "to": "GITHUB_UPDATE_AN_ENVIRONMENT_VARIABLE",
       "label": "name"
     },
     {
@@ -23101,11 +22081,6 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORY_SECRETS",
-      "to": "GITHUB_GET_A_REPOSITORY_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_SECRETS",
       "to": "GITHUB_GET_REPO_DEV_ENV_SECRET",
       "label": "secret_name"
     },
@@ -23131,38 +22106,8 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_CREATE_A_COMMIT_STATUS",
-      "label": "sha"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_CREATE_A_DEPLOYMENT",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_CREATE_A_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_CREATE_A_REFERENCE",
-      "label": "sha"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
       "to": "GITHUB_CREATE_A_RELEASE",
       "label": "tag_name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_CREATE_A_SNAPSHOT_OF_DEPENDENCIES_FOR_A_REPOSITORY",
-      "label": "sha"
     },
     {
       "from": "GITHUB_LIST_REPOSITORY_TAGS",
@@ -23171,43 +22116,13 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_CREATE_A_WORKFLOW_DISPATCH_EVENT",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_DELETE_A_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
       "to": "GITHUB_DELETE_A_TAG_PROTECTION_STATE_FOR_A_REPOSITORY",
       "label": "tag_protection_id"
     },
     {
       "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_DOWNLOAD_A_REPOSITORY_ARCHIVE_TAR",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_DOWNLOAD_A_REPOSITORY_ARCHIVE_ZIP",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
       "to": "GITHUB_GENERATE_RELEASE_NOTES",
       "label": "tag_name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_GET_A_COMMIT",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_GET_A_REFERENCE",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_REPOSITORY_TAGS",
@@ -23218,51 +22133,6 @@
       "from": "GITHUB_LIST_REPOSITORY_TAGS",
       "to": "GITHUB_GET_A_TAG",
       "label": "tag_sha"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_GET_COMMIT_STATUSES",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_GET_THE_COMBINED_STATUS_FOR_A_SPECIFIC_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_LIST_CHECK_SUITES_FOR_A_GIT_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_LIST_MATCHING_REFERENCES",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_UPDATE_A_REFERENCE",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_UPDATE_A_REFERENCE",
-      "label": "sha"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_UPLOAD_SARIF_ANALYSIS",
-      "label": "ref"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_TAGS",
-      "to": "GITHUB_VERIFY_DEV_CONTAINER_PERMISSIONS_ACCEPTED",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_REPOSITORY_TEAMS",
@@ -23286,11 +22156,6 @@
     },
     {
       "from": "GITHUB_LIST_REPOSITORY_VARIABLES",
-      "to": "GITHUB_CREATE_A_REPOSITORY_VARIABLE",
-      "label": "value"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_VARIABLES",
       "to": "GITHUB_DELETE_A_REPOSITORY_VARIABLE",
       "label": "name"
     },
@@ -23302,11 +22167,6 @@
     {
       "from": "GITHUB_LIST_REPOSITORY_VARIABLES",
       "to": "GITHUB_UPDATE_A_REPOSITORY_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_REPOSITORY_VARIABLES",
-      "to": "GITHUB_UPDATE_AN_ENVIRONMENT_VARIABLE",
       "label": "name"
     },
     {
@@ -23867,11 +22727,6 @@
     {
       "from": "GITHUB_LIST_SELF_HOSTED_RUNNERS_FOR_A_REPOSITORY",
       "to": "GITHUB_REMOVE_CUSTOM_LABEL_FROM_REPO_RUNNER",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_SELF_HOSTED_RUNNERS_FOR_A_REPOSITORY",
-      "to": "GITHUB_REMOVE_CUSTOM_LABEL_FROM_REPO_RUNNER",
       "label": "runner_id"
     },
     {
@@ -23906,28 +22761,13 @@
     },
     {
       "from": "GITHUB_LIST_SELF_HOSTED_RUNNERS_FOR_AN_ORGANIZATION",
-      "to": "GITHUB_DELETE_ORGANIZATION_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_SELF_HOSTED_RUNNERS_FOR_AN_ORGANIZATION",
       "to": "GITHUB_GET_A_SELF_HOSTED_RUNNER_FOR_AN_ORGANIZATION",
       "label": "runner_id"
     },
     {
       "from": "GITHUB_LIST_SELF_HOSTED_RUNNERS_FOR_AN_ORGANIZATION",
-      "to": "GITHUB_GET_AN_ORGANIZATION_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_SELF_HOSTED_RUNNERS_FOR_AN_ORGANIZATION",
       "to": "GITHUB_LIST_LABELS_FOR_SELF_HOSTED_RUNNER_ORG",
       "label": "runner_id"
-    },
-    {
-      "from": "GITHUB_LIST_SELF_HOSTED_RUNNERS_FOR_AN_ORGANIZATION",
-      "to": "GITHUB_REMOVE_CUSTOM_LABEL_FROM_SELF_HOSTED_RUNNER",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_SELF_HOSTED_RUNNERS_FOR_AN_ORGANIZATION",
@@ -23938,11 +22778,6 @@
       "from": "GITHUB_LIST_SELF_HOSTED_RUNNERS_FOR_AN_ORGANIZATION",
       "to": "GITHUB_SET_ORG_RUNNER_LABELS",
       "label": "runner_id"
-    },
-    {
-      "from": "GITHUB_LIST_SELF_HOSTED_RUNNERS_FOR_AN_ORGANIZATION",
-      "to": "GITHUB_UPDATE_AN_ORGANIZATION_VARIABLE",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_SOCIAL_ACCOUNTS_FOR_THE_AUTHENTICATED_USER",
@@ -23963,11 +22798,6 @@
       "from": "GITHUB_LIST_SPONSORABLES",
       "to": "GITHUB_GET_GRAPHQL_NODE",
       "label": "id"
-    },
-    {
-      "from": "GITHUB_LIST_SSH_SIGNING_KEYS_FOR_A_USER",
-      "to": "GITHUB_GET_CODE_OF_CONDUCT",
-      "label": "key"
     },
     {
       "from": "GITHUB_LIST_STARGAZERS",
@@ -24366,6 +23196,16 @@
     },
     {
       "from": "GITHUB_LIST_TEAMS_FOR_THE_AUTHENTICATED_USER",
+      "to": "GITHUB_LIST_ORGANIZATIONS_FOR_A_USER",
+      "label": "username"
+    },
+    {
+      "from": "GITHUB_LIST_TEAMS_FOR_THE_AUTHENTICATED_USER",
+      "to": "GITHUB_LIST_ORGANIZATIONS_FOR_USER",
+      "label": "username"
+    },
+    {
+      "from": "GITHUB_LIST_TEAMS_FOR_THE_AUTHENTICATED_USER",
       "to": "GITHUB_LIST_PENDING_TEAM_INVITATIONS",
       "label": "team_slug"
     },
@@ -24626,11 +23466,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_ADD_A_REPOSITORY_COLLABORATOR",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_ADD_APP_ACCESS_RESTRICTIONS",
       "label": "owner"
     },
@@ -24641,33 +23476,13 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_ADD_FIELD_TO_USER_PROJECT",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_ADD_ITEM_TO_USER_PROJECT",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_ADD_LABELS_TO_AN_ISSUE",
       "label": "owner"
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_ADD_OR_UPDATE_TEAM_MEMBERSHIP_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_ADD_OR_UPDATE_TEAM_REPOSITORY_PERMISSIONS",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_ADD_PROJECT_COLLABORATOR",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -24696,21 +23511,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_ASSIGN_ORGANIZATION_ROLE_TO_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_BLOCK_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_BLOCK_USER_FROM_ORGANIZATION",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_CANCEL_GITHUB_PAGES_DEPLOYMENT",
       "label": "owner"
     },
@@ -24718,11 +23518,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_CANCEL_WORKFLOW_RUN",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_CHECK_FOLLOWING",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -24756,43 +23551,13 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_CHECK_IF_USER_FOLLOWS_ANOTHER_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_CHECK_IF_USER_IS_BLOCKED_BY_AUTHENTICATED_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_CHECK_IF_USER_IS_BLOCKED_BY_ORGANIZATION",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_CHECK_IF_USER_IS_REPOSITORY_COLLABORATOR",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_CHECK_IF_USER_IS_REPOSITORY_COLLABORATOR",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_CHECK_PERSON_FOLLOWED_BY_AUTH_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_CHECK_PRIVATE_VULNERABILITY_REPORTING_STATUS",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_CHECK_PUBLIC_ORGANIZATION_MEMBERSHIP_FOR_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -24828,11 +23593,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_COMPARE_TWO_COMMITS",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_CONVERT_ORG_MEMBER_TO_OUTSIDE_COLLABORATOR",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -25048,11 +23808,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_CREATE_DEPLOYMENT_PROTECTION_RULE",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_CREATE_DRAFT_ITEM_FOR_USER_PROJECT",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -25316,23 +24071,8 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_DELETE_ORG_CODESPACE",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_DELETE_PACKAGE_VERSION_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_DELETE_PENDING_REVIEW",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_DELETE_PROJECT_ITEM_FOR_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -25348,11 +24088,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_DELETE_REPO_CODESPACE_SECRET_BY_NAME",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_DELETE_USER_PACKAGE",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -25431,11 +24166,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_FOLLOW_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_FOLLOW_USER_GRAPHQL",
       "label": "userId"
     },
@@ -25468,16 +24198,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_GET_A_MILESTONE",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_A_PACKAGE_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_A_PACKAGE_VERSION_FOR_A_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -25581,11 +24301,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_GET_A_WEBHOOK_CONFIGURATION_FOR_A_REPOSITORY",
       "label": "owner"
     },
@@ -25671,11 +24386,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_BILLING_USAGE_REPORT_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_GET_BRANCH_PROTECTION",
       "label": "owner"
     },
@@ -25741,11 +24451,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_CONTEXTUAL_INFORMATION_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_GET_CUSTOM_DEPLOYMENT_PROTECTION_RULE",
       "label": "owner"
     },
@@ -25798,16 +24503,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_GET_GITHUB_ACTIONS_PERMISSIONS_FOR_A_REPOSITORY",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_GITHUB_BILLING_PREMIUM_REQUEST_USAGE_REPORT_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_GITHUB_BILLING_USAGE_SUMMARY_FOR_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -25871,11 +24566,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_PROJECT_PERMISSION_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_GET_PUBLIC_KEY_FOR_SECRET_ENCRYPTION",
       "label": "owner"
     },
@@ -25926,13 +24616,13 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_REPOSITORY_PERMISSIONS_FOR_A_USER",
-      "label": "owner"
+      "to": "GITHUB_GET_REPOSITORY_OWNER",
+      "label": "login"
     },
     {
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_GET_REPOSITORY_PERMISSIONS_FOR_A_USER",
-      "label": "username"
+      "label": "owner"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -25963,11 +24653,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_GET_STATUS_CHECKS_PROTECTION",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_TEAM_MEMBERSHIP_FOR_A_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -26033,21 +24718,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_GET_USER_BY_ID",
       "label": "account_id"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_USER_PROJECT_ITEM",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_USERS_ATTESTATIONS",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_GET_USERS_PROJECTS_V2",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -26151,11 +24821,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_CODESPACES_FOR_A_USER_IN_ORGANIZATION",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_LIST_COMMENTS_FOR_A_PULL_REQUEST_REVIEW",
       "label": "owner"
     },
@@ -26231,38 +24896,8 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_EVENTS_FOR_THE_AUTHENTICATED_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_EVENTS_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_EVENTS_RECEIVED_BY_THE_AUTHENTICATED_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_FOLLOWERS_OF_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_FOLLOWING_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_LIST_FORKS",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_GISTS_FOR_A_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -26273,11 +24908,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_LIST_GITHUB_PAGES_BUILDS",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_GPG_KEYS_FOR_A_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -26356,63 +24986,8 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_ORGANIZATION_EVENTS_FOR_THE_AUTHENTICATED_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_ORGANIZATIONS_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_ORGANIZATIONS_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_PACKAGE_VERSIONS_FOR_A_PACKAGE_OWNED_BY_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_PACKAGES_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_PROJECT_FIELDS_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_PROJECT_ITEMS_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_PROJECT_VIEW_ITEMS_FOR_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_LIST_PUBLIC_EVENTS_FOR_A_NETWORK_OF_REPOSITORIES",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_PUBLIC_EVENTS_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_PUBLIC_EVENTS_RECEIVED_BY_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_PUBLIC_KEYS_FOR_A_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -26483,21 +25058,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_LIST_REPO_SECRETS_WITHOUT_VALUES",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_REPOSITORIES_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_REPOSITORIES_STARRED_BY_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_REPOSITORIES_WATCHED_BY_A_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -26646,23 +25206,8 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_SOCIAL_ACCOUNTS_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_SSH_SIGNING_KEYS_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_LIST_STARGAZERS",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_STARRED_REPOSITORIES_FOR_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -26681,18 +25226,8 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_THE_PEOPLE_A_USER_FOLLOWS",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_LIST_TIMELINE_EVENTS_FOR_AN_ISSUE",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_LIST_USER_PROJECTS",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -26791,11 +25326,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_REMOVE_A_REPOSITORY_COLLABORATOR",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_REMOVE_A_REPOSITORY_FROM_A_TEAM",
       "label": "owner"
     },
@@ -26803,21 +25333,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_REMOVE_ALL_LABELS_FROM_AN_ISSUE",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_REMOVE_ALL_ORGANIZATION_ROLES_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_REMOVE_AN_ORGANIZATION_MEMBER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_REMOVE_AN_ORGANIZATION_ROLE_FROM_A_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -26846,16 +25361,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_REMOVE_OUTSIDE_COLLABORATOR_FROM_AN_ORGANIZATION",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_REMOVE_PUBLIC_ORG_MEMBERSHIP",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_REMOVE_REQUESTED_REVIEWERS_FROM_A_PULL_REQUEST",
       "label": "owner"
     },
@@ -26881,23 +25386,8 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_REMOVE_TEAM_MEMBERSHIP",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_REMOVE_TEAM_MEMBERSHIP_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_REMOVE_USER_ACCESS_RESTRICTIONS",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_REMOVE_USER_AS_A_COLLABORATOR",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -26943,16 +25433,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_REREQUEST_A_CHECK_SUITE",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_RESTORE_A_PACKAGE_FOR_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_RESTORE_PACKAGE_VERSION_FOR_A_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -27046,11 +25526,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_STOP_A_CODESPACE_FOR_AN_ORGANIZATION_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_SUBMIT_A_REVIEW_FOR_A_PULL_REQUEST",
       "label": "owner"
     },
@@ -27068,21 +25543,6 @@
       "from": "GITHUB_LIST_USERS",
       "to": "GITHUB_TRANSFER_A_REPOSITORY",
       "label": "owner"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_UNBLOCK_A_USER",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_UNBLOCK_USER_FROM_ORGANIZATION",
-      "label": "username"
-    },
-    {
-      "from": "GITHUB_LIST_USERS",
-      "to": "GITHUB_UNFOLLOW_A_USER",
-      "label": "username"
     },
     {
       "from": "GITHUB_LIST_USERS",
@@ -27281,11 +25741,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS_BLOCKED_BY_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_GET_GRAPHQL_NODE",
-      "label": "id"
-    },
-    {
-      "from": "GITHUB_LIST_USERS_BLOCKED_BY_THE_AUTHENTICATED_USER",
       "to": "GITHUB_GET_REPOSITORY_OWNER",
       "label": "login"
     },
@@ -27301,16 +25756,6 @@
     },
     {
       "from": "GITHUB_LIST_USERS_BLOCKED_BY_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_LOOKUP_GITHUB_RESOURCE",
-      "label": "url"
-    },
-    {
-      "from": "GITHUB_LIST_USERS_BLOCKED_BY_THE_AUTHENTICATED_USER",
-      "to": "GITHUB_LOOKUP_ORGANIZATION_GRAPH_QL",
-      "label": "login"
-    },
-    {
-      "from": "GITHUB_LIST_USERS_BLOCKED_BY_THE_AUTHENTICATED_USER",
       "to": "GITHUB_MAP_A_COMMIT_AUTHOR",
       "label": "author_id"
     },
@@ -27323,31 +25768,6 @@
       "from": "GITHUB_LIST_USERS_BLOCKED_BY_THE_AUTHENTICATED_USER",
       "to": "GITHUB_UNFOLLOW_USER",
       "label": "user_id"
-    },
-    {
-      "from": "GITHUB_LIST_WATCHERS",
-      "to": "GITHUB_DELETE_A_REPOSITORY_VARIABLE",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_WATCHERS",
-      "to": "GITHUB_DELETE_LABEL",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_WATCHERS",
-      "to": "GITHUB_GET_LABEL",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_WATCHERS",
-      "to": "GITHUB_UPDATE_A_LABEL",
-      "label": "name"
-    },
-    {
-      "from": "GITHUB_LIST_WATCHERS",
-      "to": "GITHUB_UPDATE_A_REPOSITORY_VARIABLE",
-      "label": "name"
     },
     {
       "from": "GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY",
@@ -27368,11 +25788,6 @@
       "from": "GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY",
       "to": "GITHUB_CREATE_A_CHECK_SUITE",
       "label": "head_sha"
-    },
-    {
-      "from": "GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY",
-      "to": "GITHUB_CREATE_A_WORKFLOW_DISPATCH_EVENT",
-      "label": "ref"
     },
     {
       "from": "GITHUB_LIST_WORKFLOW_RUNS_FOR_A_REPOSITORY",
@@ -27490,11 +25905,6 @@
       "label": "run_id"
     },
     {
-      "from": "GITHUB_LIST_WORKFLOW_RUNS_FOR_A_WORKFLOW",
-      "to": "GITHUB_CREATE_A_WORKFLOW_DISPATCH_EVENT",
-      "label": "ref"
-    },
-    {
       "from": "GITHUB_MANAGE_SECRETS_IN_SELECTED_REPOSITORIES",
       "to": "GITHUB_ADD_REPO_TO_ORG_SECRET_WITH_SELECTED_ACCESS",
       "label": "repository_id"
@@ -27515,9 +25925,74 @@
       "label": "tier_id"
     },
     {
-      "from": "GITHUB_REQUEST_A_GITHUB_PAGES_BUILD",
-      "to": "GITHUB_GET_GITHUB_PAGES_BUILD",
-      "label": "build_id"
+      "from": "GITHUB_REQUEST_REVIEWERS",
+      "to": "GITHUB_CREATE_A_REFERENCE",
+      "label": "ref"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS",
+      "to": "GITHUB_CREATE_BRANCH",
+      "label": "sha"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS",
+      "to": "GITHUB_DELETE_A_REFERENCE",
+      "label": "ref"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS",
+      "to": "GITHUB_GET_A_REFERENCE",
+      "label": "ref"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS",
+      "to": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
+      "label": "ref"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS",
+      "to": "GITHUB_LIST_MATCHING_REFERENCES",
+      "label": "ref"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS",
+      "to": "GITHUB_UPDATE_A_REFERENCE",
+      "label": "ref"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS_FOR_A_PULL_REQUEST",
+      "to": "GITHUB_CREATE_A_REFERENCE",
+      "label": "ref"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS_FOR_A_PULL_REQUEST",
+      "to": "GITHUB_CREATE_BRANCH",
+      "label": "sha"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS_FOR_A_PULL_REQUEST",
+      "to": "GITHUB_DELETE_A_REFERENCE",
+      "label": "ref"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS_FOR_A_PULL_REQUEST",
+      "to": "GITHUB_GET_A_REFERENCE",
+      "label": "ref"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS_FOR_A_PULL_REQUEST",
+      "to": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF",
+      "label": "ref"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS_FOR_A_PULL_REQUEST",
+      "to": "GITHUB_LIST_MATCHING_REFERENCES",
+      "label": "ref"
+    },
+    {
+      "from": "GITHUB_REQUEST_REVIEWERS_FOR_A_PULL_REQUEST",
+      "to": "GITHUB_UPDATE_A_REFERENCE",
+      "label": "ref"
     },
     {
       "from": "GITHUB_SEARCH_ISSUES_AND_PULL_REQUESTS",
@@ -27545,14 +26020,24 @@
       "label": "repository_id"
     },
     {
+      "from": "GITHUB_SEARCH_TOPICS",
+      "to": "GITHUB_LOOKUP_TOPIC_BY_NAME",
+      "label": "name"
+    },
+    {
       "from": "GITHUB_SET_OIDC_SUBJECT_CLAIM_TEMPLATE",
       "to": "GITHUB_CREATE_A_GITHUB_PAGES_DEPLOYMENT",
       "label": "oidc_token"
     },
     {
-      "from": "GITHUB_UPDATE_USER_LIST",
+      "from": "GITHUB_UPDATE_USER_LISTS_FOR_ITEM",
       "to": "GITHUB_DELETE_USER_LIST",
       "label": "listId"
+    },
+    {
+      "from": "GITHUB_UPDATE_USER_LISTS_FOR_ITEM",
+      "to": "GITHUB_UPDATE_USER_LIST",
+      "label": "list_id"
     }
   ]
 }

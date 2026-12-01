@@ -67,6 +67,10 @@ export async function refineWithLlm(
   // Group unresolved items by parameter name so we make minimal LLM calls (1 per ~15 params)
   const groupsMap = new Map<string, UnresolvedGroup>();
   for (const { consumer, param } of unresolved) {
+    // Skip raw encoded/text/file payloads that must be supplied by the user
+    if (/\b(base64|gzip|markdown|raw text|plain text|public ssh key|passphrase)\b/i.test(param.description)) {
+      continue;
+    }
     let g = groupsMap.get(param.name);
     if (!g) {
       g = {
@@ -137,10 +141,22 @@ export async function refineWithLlm(
         const paramName = mapping.param;
         if (!paramName) continue;
 
+        const paramTokens = paramName
+          .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+          .toLowerCase()
+          .split(/[^a-z0-9]+/)
+          .filter((t) => t.length >= 3 && !["id", "ids", "name", "number", "slug", "key", "url", "sha"].includes(t));
+
         const validProducers = (mapping.producers ?? []).filter((slug) => {
           const p = profileBySlug.get(slug);
-          if (!p || p.isDeprecated || p.isDestructive) return false;
+          if (!p || p.isDeprecated || p.isDestructive || p.actionKind === "delete" || p.actionKind === "mutate") {
+            return false;
+          }
           if (p.requiredInputs.some((r) => r.name === paramName)) return false;
+          if (paramTokens.length > 0) {
+            const hay = `${p.slug} ${p.service} ${p.description}`.toLowerCase();
+            if (!paramTokens.some((tok) => hay.includes(tok))) return false;
+          }
           return true;
         });
 
