@@ -1,82 +1,50 @@
 /**
  * Generator entrypoint. Read a toolkit catalog, infer its dependencies, write a graph.
  *
- * How we run it:
- *   - The path to a toolkit's catalog JSON is passed as a CLI ARGUMENT, e.g.
- *     `node --import tsx src/generate.ts path/to/catalog.json`. We append it as the last
- *     argument, so reading the final argv entry works whatever else your command carries.
- *   - Write your graph to `dependency_graph.json` in the working directory.
- *   - For LLM access, point the OpenAI SDK at `$LITMUS_API_URL/proxy/openai/v1` with the
- *     key in LITMUS_ASSESSMENT_TOKEN (set from your assessment page's AI credentials; the
- *     same are provided when we run your generator). Use an OpenRouter model id such as
- *     `openai/gpt-4o`.
- *
- * This is a SKELETON. Replace the inference in generate() with your own approach. Do not
- * hardcode a toolkit's relations: your node ids must be slugs from the catalog you are
- * handed, and your output must change when the input changes.
+ * Usage:
+ *   node --import tsx src/generate.ts path/to/catalog.json
  */
-import { readFileSync, writeFileSync } from "fs";
+import { writeFileSync } from "fs";
+import { resolve } from "path";
+import { loadCatalog } from "./catalogParser.ts";
+import { matchDependencies, toGraphEdges } from "./dependencyMatcher.ts";
+import { buildDependencyGraph } from "./graphBuilder.ts";
+import { refineWithLlm } from "./llmInference.ts";
+import { extractToolProfiles } from "./toolExtractor.ts";
+import type { DependencyGraph, RawTool } from "./types.ts";
 
-type Tool = Record<string, any>;
-interface Node {
-  id: string;
-  service?: string;
-}
-interface Edge {
-  from: string;
-  to: string;
-  label?: string;
-}
-interface Graph {
-  nodes: Node[];
-  edges: Edge[];
-}
-
-// The catalog path is the last CLI argument (we append it after your run command).
 const CATALOG_PATH = process.argv.length > 2 ? process.argv[process.argv.length - 1] : undefined;
-const OUT_PATH = "dependency_graph.json";
+const OUT_PATH = resolve(process.cwd(), "dependency_graph.json");
 
-function loadCatalog(): Tool[] {
+export async function generate(rawTools: RawTool[]): Promise<DependencyGraph> {
+  const profiles = extractToolProfiles(rawTools);
+  const { edges: deterministicMatches, unresolved } = matchDependencies(profiles);
+  const llmMatches = await refineWithLlm(profiles, deterministicMatches, unresolved);
+  const allEdges = toGraphEdges([...deterministicMatches, ...llmMatches]);
+  return buildDependencyGraph(profiles, allEdges);
+}
+
+async function main(): Promise<void> {
   if (!CATALOG_PATH) {
-    throw new Error("pass the toolkit catalog path as the first argument");
+    throw new Error("Pass the toolkit catalog path as the final CLI argument.");
   }
-  const data = JSON.parse(readFileSync(CATALOG_PATH, "utf-8"));
-  // getRawComposioTools returns a list of tools (or { tools: [...] }).
-  return Array.isArray(data) ? data : (data.tools ?? data.items ?? []);
-}
 
-function slugOf(tool: Tool): string | undefined {
-  return tool.slug ?? tool.name ?? tool.function?.name;
-}
+  const rawTools = loadCatalog(CATALOG_PATH);
+  const graph = await generate(rawTools);
 
-/**
- * TODO: your inference goes here.
- *
- * The baseline below emits every tool as a node and no edges. It passes the
- * "nodes are real slugs" check but scores ~0 on correctness (no dependencies) and
- * will fail the has-edges gate. Replace it: for each tool's required inputs, infer
- * which other tools produce a matching output id/field, and emit those edges.
- * Runtime LLM inference is encouraged. Keep node ids sourced from the catalog you
- * were given.
- */
-async function generate(tools: Tool[]): Promise<Graph> {
-  const nodes: Node[] = tools
-    .map(slugOf)
-    .filter((s): s is string => !!s)
-    .map((id) => ({ id }));
-  const edges: Edge[] = [];
-  return { nodes, edges };
-}
-
-async function main() {
-  const graph = await generate(loadCatalog());
   writeFileSync(OUT_PATH, JSON.stringify(graph, null, 2), "utf-8");
   console.error(
     `wrote ${graph.nodes.length} nodes, ${graph.edges.length} edges to ${OUT_PATH}`,
   );
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// Execute CLI only when invoked as entrypoint (so tests can import `generate` cleanly)
+const isEntrypoint =
+  process.argv[1] && resolve(process.argv[1]).toLowerCase() === resolve(import.meta.filename).toLowerCase();
+
+if (isEntrypoint) {
+  main().catch((err) => {
+    console.error(err instanceof Error ? err.message : err);
+    process.exit(1);
+  });
+}
