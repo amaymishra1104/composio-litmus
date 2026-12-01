@@ -162,7 +162,7 @@ function extractSingleProfile(tool: RawTool, slug: string): ToolProfile {
   const allInputs = new Map<string, InputParam>();
 
   for (const [paramName, propSchema] of Object.entries(inputProps)) {
-    const param = buildInputParam(paramName, propSchema ?? {}, requiredSet.has(paramName));
+    const param = buildInputParam(paramName, propSchema ?? {}, requiredSet.has(paramName), actionKind, slug);
     allInputs.set(paramName, param);
     if (param.required) {
       requiredInputs.push(param);
@@ -174,7 +174,7 @@ function extractSingleProfile(tool: RawTool, slug: string): ToolProfile {
   // Handle required keys that might be omitted from `properties`
   for (const reqName of requiredSet) {
     if (!allInputs.has(reqName)) {
-      const param = buildInputParam(reqName, {}, true);
+      const param = buildInputParam(reqName, {}, true, actionKind, slug);
       allInputs.set(reqName, param);
       requiredInputs.push(param);
     }
@@ -252,17 +252,30 @@ function inferActionKind(slug: string, name: string, lowerTags: Set<string>): Ac
   return "other";
 }
 
-function buildInputParam(name: string, schema: JsonSchema, required: boolean): InputParam {
+function buildInputParam(
+  name: string,
+  schema: JsonSchema,
+  required: boolean,
+  actionKind: ActionKind,
+  toolSlug: string,
+): InputParam {
   const type = inferSchemaType(schema);
   const description = String(schema.description ?? schema.title ?? "").trim();
   const tokens = normalizeTokens(name);
   const lower = name.toLowerCase();
   const lastToken = tokens[tokens.length - 1] ?? "";
+  const slugHead = tokenizeIdentifier(toolSlug).slice(0, 3);
+  const isCreationVerb = slugHead.some((t) =>
+    ["create", "new", "open", "fork", "generate", "start", "configure"].includes(t),
+  );
 
   let isLookupCandidate = true;
   if (type === "boolean" || type === "object") {
     isLookupCandidate = false;
   } else if (NON_LOOKUP_PARAM_NAMES.has(lower)) {
+    isLookupCandidate = false;
+  } else if (actionKind === "create" && isCreationVerb && (lower === "name" || lower === "slug" || lower === "label")) {
+    // Creating a brand-new entity takes its name/slug from the user, not from another tool's output
     isLookupCandidate = false;
   } else if (Array.isArray(schema.enum) && schema.enum.length > 0 && !IDENTIFIER_SUFFIXES.has(lastToken)) {
     isLookupCandidate = false;
